@@ -119,12 +119,6 @@ fn error(values: &[Complex<f64>], reference: &[(f64, f64)]) -> f64 {
         .fold(0.0, f64::max)
 }
 
-/// Lanes and ranks the facade serves from `Tier(256)` far off the exact-input
-/// value, as `Success`: a small Gram determinant against the masses that the
-/// 256-bit gate does not see (huashengshao/TIRust#65, item 2). 512 bits gets
-/// them right. Only the route and status are checked there until that is fixed.
-const TIER_256_MISSES: [(&str, u16); 3] = [("coincident", 3), ("coincident lightlike", 3), ("coincident lightlike", 4)];
-
 #[test]
 fn relation_points_leave_the_small_gram_methods() {
     let lanes = [
@@ -156,9 +150,11 @@ fn relation_points_leave_the_small_gram_methods() {
             assert!(matches!(result.statuses[0], LaneStatus::Unstable(_)), "{label}, facade: {:?}", result.statuses[0]);
             assert_eq!(facade.last_lane_routes().unwrap()[0], LaneRoute::Refused, "{label}, facade route");
             // With the precision tiers: from a tier, within 1e-12 of the
-            // exact-input value at 1024 bits, except for the known misses of
-            // `Tier(256)` (#65's item 2: 1.5e3 off at rank 3 of #79's lane,
-            // 4.1e-12 and 1.1 at ranks 3 and 4 of the coincident lightlike lane).
+            // exact-input value at 1024 bits. Up to oneloop a4b16f70, whose
+            // `Float` C0 lost about 2 log2(1/ρ) bits at small invariants,
+            // `Tier(256)` served rank 3 of #79's lane 1.5e3 off, and ranks 3
+            // and 4 of the coincident lightlike lane 4.1e-12 and 1.1 off
+            // (#65's item 2).
             let options = EmbedderOptions { precision_tiers: true, ..EmbedderOptions::default() };
             let mut facade = TensorWorkspace::new_embedded(&tensor, 0.0f64, options).unwrap();
             let result = facade.reduce_batch(&batch(values.clone())).unwrap();
@@ -166,12 +162,7 @@ fn relation_points_leave_the_small_gram_methods() {
             let route = facade.last_lane_routes().unwrap()[0];
             assert!(matches!(route, LaneRoute::Tier(_)), "{label}, facade with tiers: route {route:?}");
             let e = error(result.lane(0).unwrap(), &reference(&values, rank, convention));
-            if TIER_256_MISSES.contains(&(name, rank)) {
-                assert_eq!(route, LaneRoute::Tier(256), "{label}, facade with tiers (known miss, #65 item 2)");
-                println!("{label}, facade with tiers: Tier(256) {e:e} off (known miss, #65 item 2)");
-            } else {
-                assert!(e <= 1e-12, "{label}, facade with tiers: {route:?} {e:e} off 1024 bits");
-            }
+            assert!(e <= 1e-12, "{label}, facade with tiers: {route:?} {e:e} off 1024 bits");
         }
     }
 }

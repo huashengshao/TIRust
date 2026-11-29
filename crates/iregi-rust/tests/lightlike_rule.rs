@@ -146,32 +146,30 @@ fn declared_binary64_inputs_keep_the_working_tolerance_in_mpfr() {
             .map(|(a, b)| (a.re.clone() - &b.re).to_f64().hypot((a.im.clone() - &b.im).to_f64()))
             .fold(0.0, f64::max);
         assert!(difference <= 1e-200 * scale, "rank {rank}: declared {:e} off", difference / scale);
-        if rank <= 2 {
-            // MadGraph's facade options. At ranks 3 and 4 its 256-bit tier
-            // still misses on this lane (4e-12, 0.97): a small Gram
-            // determinant against the masses, which its gate does not see
-            // (#65's item 2), not this rule.
-            let options = EmbedderOptions {
-                method_choice: false,
-                precision_tiers: true,
-                tier_margin_bits: 0,
-                double_double_headroom_bits: 26,
-                ..EmbedderOptions::default()
-            };
-            let plan = TensorReductionPlan::new(coincident_settings(rank)).unwrap();
-            let mut workspace = TensorWorkspace::new_embedded(&plan, 0.0f64, options).unwrap();
-            let values = COINCIDENT.iter().map(|&x| Complex::new(f64::from_bits(x), 0.0)).collect();
-            let result = workspace.reduce_batch(&KinematicsBatch { rows: 1, components: 1, values }).unwrap();
-            assert_eq!(result.statuses[0], LaneStatus::Success, "rank {rank}");
-            let error = result
-                .lane(0)
-                .unwrap()
-                .iter()
-                .zip(&exact)
-                .map(|(v, r)| (v.re - r.re.to_f64()).hypot(v.im - r.im.to_f64()))
-                .fold(0.0, f64::max)
-                / scale;
-            assert!(error <= 1e-15, "rank {rank}: facade {error:e} off");
-        }
+        // MadGraph's facade options. Up to oneloop a4b16f70 its 256-bit tier
+        // missed ranks 3 and 4 of this lane (4e-12, 0.97): oneloopmaster's
+        // `Float` C0 lost about 2 log2(1/ρ) bits at small invariants (#65's
+        // item 2).
+        let options = EmbedderOptions {
+            method_choice: false,
+            precision_tiers: true,
+            tier_margin_bits: 0,
+            double_double_headroom_bits: 26,
+            ..EmbedderOptions::default()
+        };
+        let plan = TensorReductionPlan::new(coincident_settings(rank)).unwrap();
+        let mut workspace = TensorWorkspace::new_embedded(&plan, 0.0f64, options).unwrap();
+        let values = COINCIDENT.iter().map(|&x| Complex::new(f64::from_bits(x), 0.0)).collect();
+        let result = workspace.reduce_batch(&KinematicsBatch { rows: 1, components: 1, values }).unwrap();
+        assert_eq!(result.statuses[0], LaneStatus::Success, "rank {rank}");
+        let error = result
+            .lane(0)
+            .unwrap()
+            .iter()
+            .zip(&exact)
+            .map(|(v, r)| (v.re - r.re.to_f64()).hypot(v.im - r.im.to_f64()))
+            .fold(0.0, f64::max)
+            / scale;
+        assert!(error <= 1e-15, "rank {rank}: facade {error:e} off");
     }
 }
