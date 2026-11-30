@@ -31,6 +31,17 @@
 //! reason in [`TensorWorkspace::last_diagnostics`], a scalar-master failure
 //! stays `MasterFailure`. The facade's ordinary binary64 workspace (with its
 //! rotation test, retries, rescue and fallback) is unchanged.
+//!
+//! Next to a two-particle threshold (an invariant within about 6e-5 of
+//! `(m_i + m_j)²`, relatively, for equal masses, and less for unequal ones),
+//! binary64 boxes, triangles and bubbles take oneloopmaster's double-double
+//! kernels, rounded once. Such a call costs more, in one measurement from the
+//! review of alphal00p/oneloopmaster#34: a box about 163 µs instead of 85 µs,
+//! a native triangle about 42 µs instead of 3.2 µs, a native bubble about
+//! 3.0 µs instead of 0.14 µs. The first one in a workspace also builds the
+//! double-double evaluators, up to 17 ms once. A scan along a threshold pays
+//! this on every call; elsewhere the test costs 45 to 240 retired instructions
+//! per master call.
 
 use iregi_masters::{MasterExecutionPolicy, NativeFloat};
 use symbolica::{
