@@ -42,6 +42,14 @@
 //! double-double evaluators, up to 17 ms once. A scan along a threshold pays
 //! this on every call; elsewhere the test costs 45 to 240 retired instructions
 //! per master call.
+//!
+//! So do binary64 masters where a light propagator meets an invariant on the
+//! shell of the other line it joins (an electron or muon line beside heavy
+//! ones, a soft or collinear singularity that only the light mass regulates;
+//! alphal00p/oneloopmaster#35). In one measurement from its review a caught
+//! box costs about 0.4 ms instead of 19 µs, a triangle 77 µs instead of 4 µs,
+//! a bubble 6 µs instead of 0.2 µs. Elsewhere that test adds about 160 to 740
+//! retired instructions per master call.
 
 use iregi_masters::{MasterExecutionPolicy, NativeFloat};
 use symbolica::{
