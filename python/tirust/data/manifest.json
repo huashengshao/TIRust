@@ -12,7 +12,7 @@
       "name": "render/fonts/STIXTwoMath-Regular.woff2",
       "owner": "linnet-render-py",
       "constant": "STIX_TWO_MATH",
-      "owner_source": ".local/cargo-home/git/checkouts/gammaloop-277a30c7f1437c23/9102f88/crates/linnet-render-py/fonts/STIXTwoMath-Regular.woff2",
+      "owner_source": "git/checkouts/gammaloop-277a30c7f1437c23/9102f88/crates/linnet-render-py/fonts/STIXTwoMath-Regular.woff2",
       "bytes": 552168,
       "sha256": "e623fcdb808e9a8a27833781f77d5a5ed5c7d5f34830aaa8bcc9fcf8ec32b9c9"
     }
@@ -20,17 +20,17 @@
   "licenses": [
     {
       "name": "licenses/STIX-Two-OFL.txt",
-      "owner_source": ".local/cargo-home/git/checkouts/gammaloop-277a30c7f1437c23/9102f88/crates/linnet-render-py/fonts/STIX-Two-OFL.txt",
+      "owner_source": "git/checkouts/gammaloop-277a30c7f1437c23/9102f88/crates/linnet-render-py/fonts/STIX-Two-OFL.txt",
       "sha256": "ccee2172d0b1deb40e216efb0b7adec41573a14e813f3b17c143063607e54ec6"
     },
     {
       "name": "licenses/FeynKit-LICENSE",
-      "owner_source": ".local/cargo-home/git/checkouts/gammaloop-277a30c7f1437c23/9102f88/LICENSE",
+      "owner_source": "git/checkouts/gammaloop-277a30c7f1437c23/9102f88/LICENSE",
       "sha256": "00c7803634d51517a40dbe797e226e0b73c76a789de93db4279b606a3cdeba3d"
     },
     {
       "name": "licenses/Symbolica-LICENSE.md",
-      "owner_source": ".local/cargo-home/git/checkouts/symbolica-cc465e8cf60c7b8e/dfe6bd9/License.md",
+      "owner_source": "git/checkouts/symbolica-cc465e8cf60c7b8e/dfe6bd9/License.md",
       "sha256": "95576170a17bc8996fb8a94473745545048b6edc5d91e3867f091f7fc6b26981"
     }
   ]

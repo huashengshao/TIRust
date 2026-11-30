@@ -4,25 +4,25 @@
   "feynkit_revision": "9102f885722e856e30227ed46e685e5c465905f7",
   "files": [
     {
-      "owner_source": ".local/cargo-home/git/checkouts/symbolica-cc465e8cf60c7b8e/dfe6bd9/symbolica.pyi",
+      "owner_source": "git/checkouts/symbolica-cc465e8cf60c7b8e/dfe6bd9/symbolica.pyi",
       "owner_sha256": "eb156b72df726d8e6ff14ddb70b4ebb75d7a836866c16a031c6e29f227913fbc",
       "output": "symbolica/core.pyi",
       "sha256": "6dc1fa9e8126e280e2e429c85e50226d4b32c4fa5cfd5dd3bdd43382dbc522e5"
     },
     {
-      "owner_source": ".local/cargo-home/git/checkouts/gammaloop-277a30c7f1437c23/9102f88/crates/feynkit-py/python/symbolica/community/hepkit/__init__.pyi",
+      "owner_source": "git/checkouts/gammaloop-277a30c7f1437c23/9102f88/crates/feynkit-py/python/symbolica/community/hepkit/__init__.pyi",
       "owner_sha256": "c47b4096b8c66f41d8693f12abd85920a7c4a0e40c093682380befaf48046509",
       "output": "symbolica/community/hepkit/__init__.pyi",
       "sha256": "a4d084162876dc91dd4a3f67b15d24df1d4c02bb395c7aaba7baf0697af22cde"
     },
     {
-      "owner_source": ".local/cargo-home/git/checkouts/gammaloop-277a30c7f1437c23/9102f88/docs/api/python/spynso3.pyi",
+      "owner_source": "git/checkouts/gammaloop-277a30c7f1437c23/9102f88/docs/api/python/spynso3.pyi",
       "owner_sha256": "efbd5d1a724f8915b287ad44c560768486579b8e03aa3faa0c4c46cf0805c1a7",
       "output": "symbolica/community/tensor/__init__.pyi",
       "sha256": "cad1990b12cfa2e34a2f3a298a12499a9f377e5f47a42b92facdb703ecb71cb9"
     },
     {
-      "owner_source": ".local/cargo-home/git/checkouts/gammaloop-277a30c7f1437c23/9102f88/crates/linnet-render-py/python/symbolica/community/graph/__init__.pyi",
+      "owner_source": "git/checkouts/gammaloop-277a30c7f1437c23/9102f88/crates/linnet-render-py/python/symbolica/community/graph/__init__.pyi",
       "owner_sha256": "345fe781332fdd7526c784d6183e27325935473294bae47397261060cd1c80a5",
       "output": "symbolica/community/graph/__init__.pyi",
       "sha256": "dd0053a33f8d268cfb898f21e2d380b4529e9658f61e36de153fae3f718ece17"

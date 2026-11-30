@@ -14,6 +14,19 @@ import json
 from pathlib import Path
 
 
+def owner_path(path: Path) -> str:
+    """Name an owner file from Cargo's `git/checkouts/` on when it lies there.
+
+    The recorded name then does not depend on where `CARGO_HOME` is, so
+    regenerating from another package cache leaves the manifest unchanged.
+    """
+    parts = path.parts
+    for index in range(len(parts) - 1):
+        if parts[index : index + 2] == ("git", "checkouts"):
+            return Path(*parts[index:]).as_posix()
+    return str(path)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--symbolica-stub", type=Path, required=True)
@@ -51,7 +64,7 @@ def main() -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         payload = ("# Type-only upstream mirror; provenance: ../owner-stubs.json.\n" + text).encode()
         target.write_bytes(payload)
-        manifest["files"].append({"owner_source": str(source), "owner_sha256": hashlib.sha256(original).hexdigest(), "output": relative, "sha256": hashlib.sha256(payload).hexdigest()})
+        manifest["files"].append({"owner_source": owner_path(source), "owner_sha256": hashlib.sha256(original).hexdigest(), "output": relative, "sha256": hashlib.sha256(payload).hexdigest()})
     for relative, text in {
         "__init__.pyi": '"""Private, type-only owner aliases; no runtime package exists."""\n',
         "symbolica/__init__.pyi": "from .core import *\n",

@@ -16,6 +16,19 @@ FEYNKIT_REVISION = "9102f885722e856e30227ed46e685e5c465905f7"
 OWNERS = ["linnet-render-py"]
 
 
+def owner_path(path: Path) -> str:
+    """Name an owner file from Cargo's `git/checkouts/` on when it lies there.
+
+    The recorded name then does not depend on where `CARGO_HOME` is, so
+    regenerating from another package cache leaves the manifest unchanged.
+    """
+    parts = path.parts
+    for index in range(len(parts) - 1):
+        if parts[index : index + 2] == ("git", "checkouts"):
+            return Path(*parts[index:]).as_posix()
+    return str(path)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--feynkit-root", type=Path, required=True)
@@ -51,7 +64,7 @@ def main() -> None:
             target = args.output / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(payload)
-            entries.append({"name": str(name), "owner": owner, "constant": entry["constant"], "owner_source": str(source), "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()})
+            entries.append({"name": str(name), "owner": owner, "constant": entry["constant"], "owner_source": owner_path(source), "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()})
     licenses = {
         "STIX-Two-OFL.txt": args.feynkit_root / "crates/linnet-render-py/fonts/STIX-Two-OFL.txt",
         "FeynKit-LICENSE": args.feynkit_root / "LICENSE",
@@ -62,7 +75,7 @@ def main() -> None:
         target = args.output / "licenses" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
-        license_entries.append({"name": "licenses/" + name, "owner_source": str(source), "sha256": hashlib.sha256(target.read_bytes()).hexdigest()})
+        license_entries.append({"name": "licenses/" + name, "owner_source": owner_path(source), "sha256": hashlib.sha256(target.read_bytes()).hexdigest()})
     manifest = {
         "feynkit_revision": revision,
         "scope": "unchanged pinned rendering fonts; no compiled library or license credential",

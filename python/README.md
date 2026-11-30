@@ -31,8 +31,9 @@ is not tracked: it is the pinned Symbolica revision's `symbolica.pyi` with its
 import paths rewritten, and Symbolica's licence does not allow distributing a
 modified copy. Generate it locally from the checkouts Cargo fetched (in
 `CARGO_HOME`, `~/.cargo` unless set) before type checking or building a local
-wheel; the tracked GammaLoop stubs and `tirust/owner-stubs.json` come out
-unchanged:
+wheel. The tracked GammaLoop stubs and `tirust/owner-stubs.json` come out
+unchanged: the manifest names each owner file from `git/checkouts/` on, so it
+does not depend on where `CARGO_HOME` is.
 
 ```bash
 python3 -I scripts/vendor-python-type-stubs.py \
