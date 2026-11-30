@@ -34,11 +34,14 @@ and Typst 0.15.1 when available. The active compiler versions must be recorded
 with benchmark measurements; the fallback is not a substitute for the pinned
 Nix shell when reproducing results on another host.
 
-Cargo target and intermediate build directories default to `target/` and
-`target/cargo-build/`. Cargo's writable package cache defaults to
-`.local/cargo-home/`; `XDG_CACHE_HOME` defaults to `.local/cache/`. Explicit
-environment overrides are respected. No system-wide Cargo configuration,
-Rust installation, shell profile, or reference checkout is modified.
+The Cargo target directory defaults to `target/`, and `XDG_CACHE_HOME` to
+`.local/cache/`. `env.sh` sets neither Cargo's intermediate build directory nor
+its package cache (`CARGO_HOME`): both come from the user's Cargo
+configuration. A `build.build-dir` set there, or an exported
+`CARGO_BUILD_BUILD_DIR`, therefore applies; without one, Cargo keeps its
+intermediates in the target directory. Explicit environment overrides are
+respected. No system-wide Cargo configuration, Rust installation, shell
+profile, or reference checkout is modified.
 
 The initial checkout was validated with Rust/Cargo 1.99.0, GCC/GFortran 15.2.0,
 GNU M4 1.4.20, Python 3.13.12, and Typst 0.15.1. C and Fortran smoke programs
@@ -47,17 +50,12 @@ computed a 192-bit square root. `shell.nix` evaluated successfully after fetchin
 its pinned public source. The Rust dependencies' own GMP/MPFR builds can instead
 use their bundled sources; GNU M4 and Make are included for that route.
 
-An existing package cache may be seeded without changing its source:
-
-```sh
-mkdir -p .local/cargo-home
-cp -a --reflink=auto /path/to/existing/cargo-home/registry .local/cargo-home/
-cp -a --reflink=auto /path/to/existing/cargo-home/git .local/cargo-home/
-```
-
-Do not copy a global `config.toml` blindly: this supplied environment redirects
-Cargo intermediate builds outside the workspace. The local entrypoint exports
-`CARGO_BUILD_BUILD_DIR` explicitly to prevent that redirection.
+A separate package cache, for example an offline or vendored one, is used by
+exporting `CARGO_HOME` before sourcing `env.sh`. Cargo then reads its user
+configuration from `$CARGO_HOME/config.toml` rather than
+`~/.cargo/config.toml` (unless the checkout lies below the home directory), so
+a `build.build-dir` set only in `~/.cargo/config.toml` no longer applies unless
+`CARGO_BUILD_BUILD_DIR` is exported.
 
 Repository-local author identity is `huashengshao <erdissshaw@gmail.com>`.
 GitHub network connectivity and SSH authentication are separate prerequisites.

@@ -38,10 +38,8 @@ _iregi_require_tool gfortran '*-gfortran-wrapper-15.2.0' '*-gfortran-wrapper-*' 
 _iregi_require_tool typst '*-typst-0.15.1' '*-typst-*' || return 1
 
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$IREGI_ROOT/target}"
-export CARGO_BUILD_BUILD_DIR="${CARGO_BUILD_BUILD_DIR:-$IREGI_ROOT/target/cargo-build}"
-# Explicit user overrides are respected. The default keeps package-cache locks,
-# registry updates and downloaded dependencies inside this checkout.
-export CARGO_HOME="${CARGO_HOME:-$IREGI_ROOT/.local/cargo-home}"
+# Cargo's intermediate build directory and package cache (CARGO_HOME) are left
+# to the user's Cargo configuration, including any build.build-dir it sets.
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$IREGI_ROOT/.local/cache}"
 # Keep Symbolica's supported per-user license lock in the shared project cache.
 # This relocates the lock; it does not alter license checks or concurrency limits.
