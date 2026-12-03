@@ -74,7 +74,7 @@ impl ArgumentStabilityPlan {
     }
 
     /// Evaluate on `Complex(hypot(re,im), 0)` for every input Taylor
-    /// component, through a separate instruction-major batch evaluator.
+    /// component, through a separate row-by-row batch evaluator.
     pub(crate) fn expressions(&self) -> &[Atom] {
         &self.expressions
     }

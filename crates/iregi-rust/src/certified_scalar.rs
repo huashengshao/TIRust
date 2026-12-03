@@ -2,8 +2,8 @@
 //!
 //! A regular rank-four chart supplies linear denominator relations. The
 //! certificate never changes the input, and its covectors are never exposed as
-//! Cartesian momenta. Accepted samples run together in each chart's existing
-//! instruction-major reducer.
+//! Cartesian momenta. Accepted samples are passed as one batch to each chart's
+//! existing reducer, which evaluates them one row at a time.
 
 use std::{
     collections::{BTreeMap, HashMap},

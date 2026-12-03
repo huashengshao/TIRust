@@ -84,8 +84,8 @@ At implementation start:
 
 **Propagate batching and precision throughout.**
 
-- Use topology/rank recurrence graphs with dense node-indexed, structure-of-arrays workspaces. Evaluate each operation across active lanes before advancing.
-- Batch scalar-master requests and exceptional-case handling; wrapping scalar reduction in an outer sample loop does not satisfy the requirement.
+- Use topology/rank recurrence graphs with dense node-indexed, structure-of-arrays workspaces. Evaluate each operation across active lanes before advancing. *[Deferred by user decision 3 Dec 2026: since 4cca4e4 (14 Nov) no default path evaluates across lanes; the direct engine runs each lane through flat node-indexed buffers and Symbolica evaluators run one row at a time behind the batch API]*
+- Batch scalar-master requests and exceptional-case handling; wrapping scalar reduction in an outer sample loop does not satisfy the requirement. *[Deferred by user decision 3 Dec 2026: the default direct engine evaluates masters per lane; master calls batched per family run row by row; exceptional cases are grouped per request, not evaluated lane-major]*
 - Support `f64`, Symbolica `DoubleFloat`, arbitrary-precision `Float`, and Symbolica-compatible static/dynamic Dual types. Keep derivative components distinct from sample lanes.
 - Reuse Symbolica’s Dualizer and oneloopmaster’s existing instruction-major Rust batch emitter. Extend oneloopmaster where coverage or interfaces are insufficient. *[Superseded by docs/PYAMPLICOL-COLLABORATION.md: no vendored or modified Symbolica/oneloopmaster here; changes are requested in an issue and go upstream through pyAmpliCol]*
 - Preserve precision when parsing inputs, constructing constants, normalizing results, and evaluating masters; prohibit intermediate `f64` conversions.
@@ -123,10 +123,10 @@ Commit and push after each validated milestone *[Superseded by docs/PYAMPLICOL-C
 
 **Batch and numeric integrity**
 
-- Test empty/singleton batches, odd sizes, SIMD tails, reordered/chunked samples, mixed branch choices, and independent concurrent workspaces.
+- Test empty/singleton batches, odd sizes, SIMD tails *[Deferred by user decision 3 Dec 2026: no default path uses SIMD; block-tail tests exist only for the feature-gated generated kernels]*, reordered/chunked samples, mixed branch choices, and independent concurrent workspaces.
 - Confirm an unstable lane cannot corrupt successful lanes.
 - Include inputs distinguishable only beyond 53 bits and higher/mixed Dual components.
-- Inspect execution traces or counters to establish batching through recurrence and master evaluation.
+- Inspect execution traces or counters to establish batching through recurrence and master evaluation. *[Deferred by user decision 3 Dec 2026: the counters count calls and rows per batch; with per-lane execution there is no lane batching through recurrence or master evaluation to establish]*
 
 **Physical comparisons**
 
@@ -137,17 +137,17 @@ Commit and push after each validated milestone *[Superseded by docs/PYAMPLICOL-C
 
 **Performance**
 
-- Gate binary64 results per topology/rank/mass benchmark family, measuring singleton latency and batch-32 throughput separately; additionally report batch scaling.
+- Gate binary64 results per topology/rank/mass benchmark family, measuring singleton latency and batch-32 throughput separately; additionally report batch scaling. *[Deferred by user decision 3 Dec 2026: batch scaling is not measured; only batch sizes 1 and 32]*
 - Use identical inputs, requested outputs, cache policy, one pinned CPU core, comparable optimized builds, warm-up, repeated measurements, and uncertainty estimates.
 - Measure preparation, numerator evaluation, reduction, scalar masters, and end-to-end evaluation separately. Exclude reference subprocess transport from kernel timing.
 - Require parity or improvement within tightly measured timing uncertainty. Noisy measurements remain inconclusive.
-- Report higher-precision and Dual performance separately. Failed and unsupported cases must remain visible and cannot improve aggregate scores through exclusion.
+- Report higher-precision and Dual performance separately. *[Deferred by user decision 3 Dec 2026: separate double-double and Dual timing tables]* Failed and unsupported cases must remain visible and cannot improve aggregate scores through exclusion.
 
 ## Benchmark report and selected defaults
 
 Generate `/shared/external/iregi/iregi-rust/docs/benchmark.pdf` from committed Typst source and machine-readable measurements. Match the [NinjaRS Typst reference](https://raw.githubusercontent.com/alphal00p/ninjars/main/docs/benchmark/benchmark.typ): A4 layout, serif body, navy headings, large comparison cells, green–white–red logarithmic timing ratios, and stacked component timings.
 
-Include synthetic identical-input comparisons, physical MadLoop comparisons, precision/Dual coverage, stability failures, batch scaling, environment/compiler details, dependency revisions, and reproduction commands. Rebuild after each relevant milestone and identify stale measurements explicitly.
+Include synthetic identical-input comparisons, physical MadLoop comparisons, precision/Dual coverage, stability failures, batch scaling *[Deferred by user decision 3 Dec 2026: not measured]*, environment/compiler details, dependency revisions, and reproduction commands. Rebuild after each relevant milestone and identify stale measurements explicitly.
 
 Confirmed defaults: Rust semantic API compatibility without a legacy ABI; Rust implementation with Symbolica’s GMP/MPFR dependencies allowed; external validation tools allowed; four-dimensional numerator polynomials with dimensionally regulated denominators; input preservation by default; top-loop physical examples first; performance assessed per benchmark family.
 
@@ -155,7 +155,7 @@ Confirmed defaults: Rust semantic API compatibility without a legacy ABI; Rust i
 
 Use the pinned COLLIER 1.2.10 source supplied by the user as an additional optional reference. Study its published tensor-reduction methods for independently derived Symbolica implementations, retaining source provenance. Keep its build and execution isolated under the project, without changing the Rust-only core or copying its algebra routines.
 
-Compare original IREGI and COLLIER on their shared undotted topology/rank domain, starting with massive bubbles and triangles at ranks zero and one, then extending to boxes and higher-point low-rank cases and representative higher supported ranks. Record each backend's actual limits; preserve failed and unsupported cases. The first eight bubble/triangle rows are a vertical slice, not qualification of the full shared domain.
+Compare original IREGI and COLLIER on their shared undotted topology/rank domain, starting with massive bubbles and triangles at ranks zero and one, then extending to boxes and higher-point low-rank cases and representative higher supported ranks. *[Deferred by user decision 3 Dec 2026: the comparison stays on the families already measured; extending it over the wider shared domain is deferred]* Record each backend's actual limits; preserve failed and unsupported cases. The first eight bubble/triangle rows are a vertical slice, not qualification of the full shared domain.
 
 Before timing, establish routing, normalization, scale, Cartesian ordering, UV/IR pole separation and complete tensor/Laurent agreement on identical inputs. Match requested outputs, optimized compiler settings and within-call cache policy; reset cross-event numerical caches. Measure singleton and batch-32 kernels separately with pinned-core paired blocks and uncertainty estimates, excluding subprocess transport. Report this comparison separately from Rust-versus-IREGI performance and update the Typst report only from qualified measurements.
 

@@ -155,9 +155,12 @@ def _(mo):
     mo.md("""
     ## Follow the qualification work
 
-    The [benchmark report](https://github.com/huashengshao/TIRust/blob/main/docs/benchmark.pdf)
-    records physical graph checks, precision and Dual coverage, failed cases,
-    batch scaling and private optimization experiments. A faster private kernel
+    The [benchmark summary](https://github.com/huashengshao/TIRust/blob/main/docs/benchmark.pdf)
+    gives the summary tables. The full report (latest: release
+    [tirust-bench-20261109b](https://github.com/huashengshao/TIRust/releases/tag/tirust-bench-20261109b))
+    records physical graph checks, precision and Dual coverage, failed cases
+    and private optimization experiments. Only batch sizes 1 and 32 are
+    measured; batch scaling is not. A faster private kernel
     becomes a public performance result only after its complete reduction path
     passes the same numerical and timing gates.
     """)

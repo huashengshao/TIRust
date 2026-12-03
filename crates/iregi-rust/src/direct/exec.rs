@@ -1,10 +1,14 @@
 //! Numerical execution of a direct plan.
 //!
-//! Lanes are processed in three stages. All master arguments of a batch are
-//! collected first and each scalar family is evaluated once across lanes. The
-//! recurrence program and the Cartesian gather then run per lane on flat,
-//! reused buffers. A lane whose required Gram, Cayley or thin-six system is
-//! numerically singular reports `Unstable` and exposes no coefficients.
+//! Lanes are processed one at a time. With the default
+//! [`DirectMasters::Native`], each lane evaluates its scalar masters with
+//! oneloopmaster's native kernels, then runs the recurrence program and the
+//! Cartesian gather on flat, reused buffers. Only [`DirectMasters::Policy`]
+//! first collects the master arguments of the whole batch and makes one
+//! `MasterEvaluator` call per family; that call also evaluates row by row
+//! unless a non-default generated-kernel feature serves the family. A lane
+//! whose required Gram, Cayley or thin-six system is numerically singular
+//! reports `Unstable` and exposes no coefficients.
 
 use std::{collections::HashMap, sync::Arc, time::Instant};
 
@@ -38,7 +42,10 @@ pub enum DirectMasters {
     /// 2x slower per C0; huashengshao/TIRust#22).
     #[default]
     Native,
-    /// `MasterEvaluator` with an explicit policy, batched across lanes.
+    /// `MasterEvaluator` with an explicit policy: one call per family for all
+    /// lanes of a batch. Symbolica evaluates its rows one at a time; only the
+    /// non-default `native-batch`/`native-f64-abc` generated kernels evaluate
+    /// across lanes.
     Policy(MasterExecutionPolicy),
 }
 

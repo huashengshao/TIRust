@@ -3,7 +3,7 @@
 //! Graph import and symbolic preparation of numerator coefficients are external
 //! concerns. This module accepts coefficients of ordinary Cartesian monomials
 //! and delegates the contraction, including Dual products, to a Symbolica
-//! instruction-major batch evaluator.
+//! evaluator that runs one sample lane at a time ([`RowEvaluator`]).
 
 use iregi_masters::{RowEvaluator, IntoRowEvaluator};
 use std::collections::HashMap;
@@ -262,7 +262,7 @@ where
     pub fn binary_precision(&self) -> u32 {
         self.prototype.get_precision()
     }
-    /// Number of sample lanes evaluated by the last instruction-major call.
+    /// Number of sample lanes evaluated by the last batch call.
     pub fn last_evaluated_rows(&self) -> usize {
         self.evaluated_rows
     }

@@ -1,4 +1,9 @@
-//! Instruction-major execution of prepared reduction and scalar-master graphs.
+//! Batched execution of prepared reduction and scalar-master graphs.
+//!
+//! A batch passes through each stage in one call, but every Symbolica
+//! evaluator here is a [`RowEvaluator`] that runs one row (sample lane) at a
+//! time. The scalar masters run row by row too, unless a non-default
+//! generated-kernel feature (`native-batch`, `native-f64-abc`) serves them.
 //!
 //! Sample lanes and Taylor components are independent dimensions. Symbolica
 //! compiles all argument transformations and reduction arithmetic; this module
@@ -131,7 +136,9 @@ impl WorkspacePolicy {
 /// Work performed by the last batch, independently of Taylor component count.
 ///
 /// Each scalar family is called once for all its leaves and active samples.
-/// Argument and reduction evaluators execute instructions across sample lanes.
+/// With default features that call, like the argument and reduction
+/// evaluators ([`RowEvaluator`]), evaluates its rows one at a time: the
+/// counters count calls and rows, not lane-major execution.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct ExecutionStats {
     pub input_rows: usize,

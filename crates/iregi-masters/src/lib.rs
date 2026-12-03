@@ -171,7 +171,12 @@ impl<T: FloatLike> MasterBatch<T> {
     }
 }
 
-/// Instruction-major execution choices for ordinary scalar masters.
+/// Execution backends for ordinary scalar masters. `SymbolicaBatch` runs
+/// Symbolica's evaluator one row at a time ([`RowEvaluator`], since 4cca4e4).
+/// `RustBatch` runs the instruction-major generated kernels of the non-default
+/// `native-batch` (or, for f64 A0/B0/C0, `native-f64-abc`) feature. Those
+/// kernels were generated on 23-25 Oct 2026 and predate every oneloopmaster
+/// re-pin since (11, through cb60f3d); the default suite does not build them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MasterBackend {
     SymbolicaBatch,
