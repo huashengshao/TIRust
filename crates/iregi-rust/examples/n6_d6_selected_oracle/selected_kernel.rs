@@ -53,8 +53,9 @@ impl SelectedPrepared {
         Ok(Self { symbols, expressions })
     }
 
-    /// Preparation only. A future worker must map/evaluate with the existing
-    /// Symbolica instruction-major batch facility under a separate grant.
+    /// Preparation only. A future worker must map/evaluate it with Symbolica's
+    /// evaluator under a separate grant. The fork-only instruction-major batch
+    /// evaluator is gone since 4cca4e4; the shared pin evaluates row by row.
     pub fn exact_evaluator(&self) -> Answer<ExpressionEvaluator<Complex<Rational>>> {
         Atom::evaluator_multiple(&self.expressions, &self.symbols.parameters())
             .direct_translation(true).horner_iterations(0).cores(1).build()

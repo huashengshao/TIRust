@@ -13,7 +13,10 @@ FeynKit/Spenso/Idenso ecosystem. Before introducing missing algebra, record thre
 reuse checks: Symbolica APIs/source, usage/tests, and FeynKit/gammaloop facilities.
 No independent polynomial engine, symbolic simplifier, or matrix solver.
 
-Batches must propagate through reduction and scalar masters. Preserve generic
+Batches must propagate through reduction and scalar masters as one call per batch,
+with per-lane results and statuses. Execution inside a call is per lane (direct
+engine) or per row (Symbolica RowEvaluator, since 4cca4e4); lane-major execution
+is deferred by user decision (3 Dec 2026, PLAN.md). Preserve generic
 precision and Dual components; no f64 round trips. A failed lane must not corrupt
 other samples. Do not present unsupported domains or partial coefficients as
 successful results. Maintain native UV/IR separation including scaleless cases.

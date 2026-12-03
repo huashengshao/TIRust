@@ -68,7 +68,8 @@ pub struct ScalarKinematicsBatch<T: FloatLike> {
 }
 
 /// Owned scalar scratch storage. Packing adds no sample-by-sample reduction:
-/// the complete batch is passed once to the shared instruction-major executor.
+/// the complete batch is passed once to the shared tensor [`Workspace`], whose
+/// evaluators run one row at a time.
 #[derive(Clone)]
 pub struct ScalarWorkspace<T: NativeFloat> {
     tensor: Workspace<T>,

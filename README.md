@@ -219,7 +219,7 @@ rank-one lifecycle case. Each family's validated domain is documented separately
 | Crate | Purpose |
 | --- | --- |
 | `iregi-rust` | Immutable reduction plans, generic batch workspaces, tensor moments and numerator contraction |
-| `iregi-masters` | Instruction-major oneloopmaster evaluation with separated UV/IR poles and Dual components |
+| `iregi-masters` | oneloopmaster scalar masters through Symbolica's evaluator, one row at a time, with separated UV/IR poles and Dual components (lane-batched generated kernels only behind the non-default `native-batch`/`native-f64-abc` features) |
 | `iregi-prepare` | FeynKit DOT/model import, Feynman rules, Idenso/Spenso contractions and Symbolica polynomial extraction |
 | `iregi-cli` | The standalone `iregi-rust` binary |
 | `iregi-python` | Optional typed `tirust` bindings using the same Rust APIs and upstream shared Python classes |

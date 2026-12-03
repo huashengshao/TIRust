@@ -4,8 +4,9 @@
 //! rank-three constant-one chart. The exact represented coordinate determinant
 //! must vanish in every requested Taylor component, and the selected chart
 //! determinant must have a nonzero primal. Numerical values are never projected.
-//! Accepted lanes run together through the ordinary instruction-major reducer,
-//! including its complete scalar-master and stability checks.
+//! Accepted lanes are passed as one batch to the ordinary reducer, which
+//! evaluates them one row at a time, including its complete scalar-master and
+//! stability checks.
 //! The private masked six-point child also accepts authoritative supplied G
 //! after a separate complete-Taylor compatibility proof against Cartesian p.
 //! Public planar construction retains its Cartesian-only input contract.

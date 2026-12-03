@@ -119,7 +119,7 @@ static SCALAR_ALIAS_NAMESPACE: AtomicUsize = AtomicUsize::new(0);
 /// Compile scalar recurrences into immutable Symbolica expressions.
 ///
 /// This compiler does no numerical sampling and keeps no sample-valued cache.
-/// Its output can be lowered into Symbolica's instruction-major evaluator.
+/// Its output can be lowered into a Symbolica expression evaluator.
 pub struct ScalarCompiler {
     r: Vec<Vec<Atom>>,
     cache: HashMap<ScalarRequest, [Atom; 4]>,
