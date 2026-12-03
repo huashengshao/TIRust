@@ -4,17 +4,40 @@ This directory keeps only the fixtures that tests, the CLI default and the
 examples read (listed in [scripts/keep-validation.txt](../scripts/keep-validation.txt)).
 The validation evidence (captures, qualification records, reviews, reference
 builders, payload archives, logs and the full benchmark data) lives outside the
-repository:
+repository, in the public
+[huashengshao/iregi-rust-evidence](https://github.com/huashengshao/iregi-rust-evidence)
+(huashengshao/TIRust#15).
 
-No public evidence archive (huashengshao/TIRust#15): the evidence stays in a private backup of the history before the slimming (`validation/` at commit `1646d22` of the pre-rewrite history), kept privately by the maintainers and not published (that history also contains a modified Symbolica copy).
+- Commit [`177671f`](https://github.com/huashengshao/iregi-rust-evidence/tree/177671f)
+  holds `validation/` and `docs/data/` of pre-rewrite main `01c9104` (`42cc441`
+  after the history rewrite), together with the sources of the full benchmark
+  report.
+- A path `validation/<path>` cited in the documentation or in source comments
+  that is not one of the files below is at the same path there.
+- 47 files are left out: those that copy or patch Symbolica's source, and the
+  `sources.tar.gz` snapshots. Its
+  [EXCLUDED.md](https://github.com/huashengshao/iregi-rust-evidence/blob/177671f/EXCLUDED.md)
+  lists each with its SHA-256; only those stay in the maintainers' private
+  backup of the pre-rewrite history.
+- Files removed from this tree later keep their path there; its README lists
+  them under "Added later".
 
-The full benchmark report and its evidence bundle of 6 November 2026 are assets of the
-release [tirust-bench-20261106](https://github.com/huashengshao/TIRust/releases/tag/tirust-bench-20261106);
-[docs/benchmark.pdf](../docs/benchmark.pdf) is the slim summary.
-A path `validation/<path>` cited in the documentation or in source comments
-that is not one of the files below refers to the same path in that private
-backup. New captures written under `validation/` are git-ignored (slimness
-policy, docs/PYAMPLICOL-COLLABORATION.md section 5).
+Benchmark reports and their evidence bundles are release assets:
+
+- [tirust-bench-20261106](https://github.com/huashengshao/TIRust/releases/tag/tirust-bench-20261106):
+  the captures of the slim summary [docs/benchmark.pdf](../docs/benchmark.pdf)
+  and the full report of 6 November 2026.
+- [tirust-bench-20261109b](https://github.com/huashengshao/TIRust/releases/tag/tirust-bench-20261109b):
+  the latest full report, with every capture rerun on main `df8eaa2`.
+- [madloop-tirust-benchmarks-v1](https://github.com/huashengshao/TIRust/releases/tag/madloop-tirust-benchmarks-v1)
+  and [v2](https://github.com/huashengshao/TIRust/releases/tag/madloop-tirust-benchmarks-v2):
+  MadLoop's report with TIRust as its reduction backend; v2 qualifies TIRust
+  `1c130a8`.
+- Every release: <https://github.com/huashengshao/TIRust/releases>.
+
+New captures written under `validation/` are git-ignored (slimness
+policy, docs/PYAMPLICOL-COLLABORATION.md section 5); new evidence goes to the
+evidence repository or to a release asset.
 
 | Fixture | Read by |
 |---|---|
