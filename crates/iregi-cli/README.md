@@ -177,8 +177,9 @@ by `execution_batch_ids`; those repeated counters must not be summed per case.
 `--case bubble` selects IDs containing a substring and `--algorithm ibp`
 overrides each fixture's stored method. Higher-precision comparisons still use
 the original binary64 expected values and cannot certify all extra digits.
-After building the binary, `validation/cli_smoke.py` of the private backup
-(named in [validation/README.md](../../validation/README.md)) checks graph import,
+After building the binary,
+[`validation/cli_smoke.py`](https://github.com/huashengshao/iregi-rust-evidence/blob/177671f/validation/cli_smoke.py) of the
+evidence repository (see [validation/README.md](../../validation/README.md)) checks graph import,
 all three precision modes, contraction, supplied invariants, and lane isolation.
 
 The physical top-loop `g g -> h` example includes model-derived vertices,
@@ -189,8 +190,9 @@ cargo run -p iregi-cli -- run examples/graphs/ggh_top_triangle.dot --model fixtu
 python3 "$EVIDENCE/validation/physical/compare_cli.py" --cli target/debug/iregi-rust
 ```
 
-`EVIDENCE` is a checkout of the private backup. The second command requires
-the isolated original IREGI executable built by the backup's reference builder
+`EVIDENCE` is a clone of [huashengshao/iregi-rust-evidence](https://github.com/huashengshao/iregi-rust-evidence/tree/177671f)
+at commit `177671f`. The second command requires
+the isolated original IREGI executable built by its reference builder
 (`validation/reference/build.py`). It checks all four Laurent slots of every
 tensor moment at the FeynKit routing, then compares the integrated numerator to
 the separately captured MadLoop graph with its documented color factor. Its
@@ -205,4 +207,4 @@ for preparing and reusing batched Symbolica coefficient evaluators. Numerical
 coefficient evaluation is separate from graph preparation and core tensor
 reduction. The in-process `physical_benchmark` example uses these same helpers;
 its measurement boundaries and correctness gates are documented in
-`validation/benchmark/PHYSICAL.md` in the [private backup](../../validation/README.md).
+[`validation/benchmark/PHYSICAL.md`](https://github.com/huashengshao/iregi-rust-evidence/blob/177671f/validation/benchmark/PHYSICAL.md) in the evidence repository.

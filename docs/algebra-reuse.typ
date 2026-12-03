@@ -63,8 +63,10 @@ entries match independent integer binomials; seven generalized fixtures check
 normalization, unit powers, mass derivatives and a tadpole dimension shift.
 The original #raw("STOP") returns exit code zero, so the harness also requires
 an explicit result record. Evidence lives in
-#raw("validation/reference/fixtures.json") and in the private backup named in
-#raw("validation/README.md").
+#raw("validation/reference/fixtures.json") and, for the rest of
+#raw("validation/reference/"), in the public evidence repository
+#link("https://github.com/huashengshao/iregi-rust-evidence/tree/177671f/validation/reference")[huashengshao/iregi-rust-evidence]
+at commit #raw("177671f") (see #raw("validation/README.md")).
 
 OneLoopMaster documents corrected analytic-continuation defects in its
 upstream OneLOop reference, including complex-mass box cases. Preserve each

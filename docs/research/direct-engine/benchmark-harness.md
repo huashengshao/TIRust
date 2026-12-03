@@ -4,6 +4,9 @@ Author: benchmark-harness subagent, 2026-10-30. Repo: `/shared/external/iregi/ir
 branch `main`, remote `https://github.com/huashengshao/iregi-rust.git`). Nothing in the repo was modified.
 Scratch artifacts: `/tmp/claude-1134/-shared-external-iregi/51459884-d9a1-4d95-b1cf-eefdc021c0f5/scratchpad/notes/scratch-benchmark-harness/`
 (abbreviated `$S` below).
+*[Note, 3 Dec 2026: the scratch scripts were later copied next to this note, in `harness-scratch/`. The raw timings
+`prelim-cpu152.jsonl` moved to huashengshao/iregi-rust-evidence at the same path
+([f968257](https://github.com/huashengshao/iregi-rust-evidence/blob/f968257/docs/research/direct-engine/harness-scratch/prelim-cpu152.jsonl)).]*
 
 ## 0. Key findings (TL;DR)
 
@@ -22,7 +25,7 @@ Scratch artifacts: `/tmp/claude-1134/-shared-external-iregi/51459884-d9a1-4d95-b
    - old TIRust frozen example `target/opening-double-20261026/opening_double`, sha256 `6e076087…7c1f` (= receipt).
      It ran N3R2 in this session at 1.32 ms/call (plan 69 ms, workspace 1.13 s).
 3. **Preliminary same-CPU (CPU 152, a core with no SMT sibling online) IREGI + COLLIER timings for all 18 inputs**
-   are in `$S/prelim-cpu152.jsonl` and in the table in §7. COLLIER reproduced its archived CPU-18 means to within
+   are in [`prelim-cpu152.jsonl`](https://github.com/huashengshao/iregi-rust-evidence/blob/f968257/docs/research/direct-engine/harness-scratch/prelim-cpu152.jsonl) and in the table in §7. COLLIER reproduced its archived CPU-18 means to within
    about 3%, so CPU 152 is a good quiet core. **Original IREGI f64 (IBP) gets every one of the 18 inputs right**, including
    the two N4R6 dot2/dot3 rows that TIRust f64 refuses: E/A is 7.8e-14 and 9.9e-14 at about 15 ms and 18.5 ms. IREGI PV/Hybrid:
    N2R6 hits Fortran `STOP` ("ERROR:out of range of pave_UV", exit code 0, no RESULT). N3R6/N4R6/N6R6 give E/A of about 2e-3 to 6e-3, and N5R6 PV is unstable.
@@ -235,7 +238,7 @@ Smoke and prelim runner scripts: `$S/smoke_iregi.py`, `$S/smoke_iregi_general.py
 
 ## 7. Preliminary same-session IREGI + COLLIER timings (CPU 152, 2026-10-30, NOT archival)
 
-`$S/prelim-cpu152.jsonl`. Protocol: pilot (3 warmups + 1 call) → iterations = ceil(20 ms / pilot); then 3 warmups + 7 blocks. The table shows the median of the block means (µs);
+[`prelim-cpu152.jsonl`](https://github.com/huashengshao/iregi-rust-evidence/blob/f968257/docs/research/direct-engine/harness-scratch/prelim-cpu152.jsonl). Protocol: pilot (3 warmups + 1 call) → iterations = ceil(20 ms / pilot); then 3 warmups + 7 blocks. The table shows the median of the block means (µs);
 SE was ≤ 1% in every case. E/A is against the §3 reference. COLLIER used the archived selected option.
 
 | id | IREGI IBP | IREGI PV | IREGI Hybrid | best eligible IREGI | COLLIER (archived CPU18) |
