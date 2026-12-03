@@ -192,11 +192,11 @@ def test_standalone_aliases_are_owner_classes_with_owner_metadata() -> None:
     assert FeynmanDiagram is native._hepkit.FeynmanDiagram
     assert TensorExpression is native._tensor.TensorExpression
     assert issubclass(TensorExpression, Expression)
-    assert Expression.__module__ == "symbolica.core"
     assert Model.__module__ == FeynmanDiagram.__module__ == "symbolica.community.hepkit"
     assert TensorExpression.__module__ == "symbolica.community.tensor"
-    # Numerica explicitly sets these two classes to their registering host.
-    assert Float.__module__ == ComplexFloat.__module__ == native.__name__
+    # Numerica sets Float and ComplexFloat to their registering host, and so does
+    # the pinned Symbolica for Expression (04e8596), so that pickle finds it there.
+    assert Expression.__module__ == Float.__module__ == ComplexFloat.__module__ == native.__name__
     assert set(tirust.__all__) == set(native.__all__)
     for name in tirust.__all__:
         assert getattr(tirust, name) is getattr(native, name)
