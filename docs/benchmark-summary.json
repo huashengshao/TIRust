@@ -1,17 +1,20 @@
 {
- "schema_version": 1,
- "evidence": "https://github.com/huashengshao/TIRust/releases/tag/tirust-bench-20261106",
+ "schema_version": 2,
+ "release_url": "https://github.com/huashengshao/TIRust/releases/tag/tirust-bench-20261109b",
+ "evidence_repo": "https://github.com/huashengshao/iregi-rust-evidence",
+ "madloop_report_url": "https://github.com/huashengshao/TIRust/releases/tag/madloop-tirust-benchmarks-v2",
  "ratio_direction": "TIRust/reference, measured in the same capture; below one: TIRust faster",
+ "qualifying_error": 0.001,
  "captures": {
   "timing": {
    "campaign": "direct-engine-20261030",
    "environment": {
-    "cpu": 141,
-    "started": "2026-11-06T15:30:35Z",
+    "cpu": 174,
+    "started": "2026-11-09T12:49:30Z",
     "loadavg_start": [
-     "198.64",
-     "202.85",
-     "191.20"
+     "278.91",
+     "591.63",
+     "1704.56"
     ],
     "cpu_model": "AMD EPYC 9754 128-Core Processor",
     "uname": "Linux itphlies 6.18.45 #1-NixOS SMP PREEMPT_DYNAMIC Wed Aug 19 16:18:21 UTC 2026 x86_64",
@@ -24,128 +27,370 @@
     "skip_iregi": [
      "ordinary-n7-r7:32"
     ],
-    "finished": "2026-11-06T15:46:17Z",
+    "finished": "2026-11-09T13:05:30Z",
     "loadavg_end": [
-     "141.23",
-     "161.02",
-     "176.76"
+     "9565.19",
+     "3869.24",
+     "2100.76"
     ]
    },
-   "summary_sha256": "37d746bd769b7f40b53aeee45fe99f855b7b6f01eecc30f05f62ce0a9668a783"
+   "selection_rule": "IREGI: fastest mode with a complete finite lane-0 array within E/A<=1e-3 of the reference; COLLIER: archived opening-double selected public configuration; TIRust: public default facade (Hybrid, binary64).",
+   "provenance": {
+    "capture": "039",
+    "build_record": "039",
+    "summary_sha256": "6ec7132e90d8f0c57fa1418c442efee477c38cc3706daf89f364072e7726a668",
+    "build_record_sha256": "ed4bb258c4c2d1487f5e329075b8f8ecf23013eb2857be950f20657db761519a",
+    "host": "itphlies",
+    "tirust": {
+     "head": {
+      "recorded": "df8eaa240c616c95dafd4a9bc9ad72c27a47437c",
+      "commit": "df8eaa240c616c95dafd4a9bc9ad72c27a47437c",
+      "mapped": false,
+      "on_main": true
+     },
+     "head_date": "2026-11-09",
+     "source_tree_dirty": false,
+     "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14) (built from a source tarball)",
+     "rustflags": "-C target-feature=+fma",
+     "profile": "release (thin LTO, codegen-units=1)",
+     "cargo": "cargo build --release --offline -p iregi-rust --example direct_timing --features native-f64-abc",
+     "sha256": "d01a062d2205cbc9ab342191444bb6cfb286a3698207278ec1b2d2704d338813"
+    },
+    "pins": {
+     "from": "df8eaa240c616c95dafd4a9bc9ad72c27a47437c",
+     "rust_toolchain": "1.97.1",
+     "git": [
+      {
+       "repository": "ValentinHirschi/symbolica",
+       "rev": "dfe6bd97b974b1028dc63071ea165136cd2b0ef5",
+       "crates": [
+        "graphica",
+        "numerica",
+        "symbolica"
+       ]
+      },
+      {
+       "repository": "alphal00p/gammaloop",
+       "rev": "9102f885722e856e30227ed46e685e5c465905f7",
+       "crates": [
+        "dot-parser",
+        "feynkit-amplitude",
+        "feynkit-cff",
+        "feynkit-generator",
+        "feynkit-graph",
+        "feynkit-kinematics",
+        "feynkit-model",
+        "feynkit-py",
+        "feynkit-tensor",
+        "gammaloop-workspace-hack",
+        "idenso",
+        "kurvst",
+        "linnet",
+        "linnet-py",
+        "linnet-render-py",
+        "spenso",
+        "spenso-hep-lib",
+        "spenso-macros",
+        "spynso3",
+        "symbolica-data",
+        "symbolica-notation",
+        "symbolica-utils",
+        "three-dimensional-reps"
+       ]
+      },
+      {
+       "repository": "alphal00p/oneloopmaster",
+       "rev": "bd703d09a78f7849a6b86a07096e6f222fc01193",
+       "crates": [
+        "oneloop"
+       ]
+      },
+      {
+       "repository": "symbolica-dev/symbolica-typst-plugin",
+       "rev": "57b7455b37c30f4f87353c0073e49f5225e937ab",
+       "crates": [
+        "symbolica-typst-plugin"
+       ]
+      }
+     ]
+    },
+    "references": {
+     "iregi": {
+      "sha256": "f63159d71d60ddb120295bbcf4498cd688cb5e9fafe205d614c0026eb337ccd0",
+      "flags": [
+       "-O3",
+       "-std=legacy",
+       "-fallow-argument-mismatch"
+      ],
+      "compiler": "GNU Fortran (GCC) 15.2.0"
+     },
+     "collier": {
+      "sha256": "29baa9928840c77e92f2a1a71f84cbaf205371813e9ce8f1232eb2651b6fec9f",
+      "flags": [
+       "-O3",
+       "-std=legacy",
+       "-fallow-argument-mismatch",
+       "-Wtabs"
+      ],
+      "archive_sha256": "4f1e6dc1f2eeb399b0835cdd4244d6e51c72b2fcb7d2e1e7e2980288d6c7fe2f",
+      "compiler": "GNU Fortran (GCC) 15.2.0"
+     },
+     "ninjars": {
+      "sha256": "22d1353dcbb816f8df0bf8e431a7942ff87a87da141b98162b7febef9a31d9d3",
+      "repository": "https://github.com/alphal00p/ninjars",
+      "git_head": "16bd20ae3d9738c7d4b9bf30ede317ca0f6972b7",
+      "upstream_base": "41a4c00e7635e3ab188fc26bacf0aae6941e8082",
+      "repairs": [
+       "16bd20a Read JSON numbers with correct rounding (serde_json float_roundtrip)"
+      ],
+      "cargo": "cargo build --profile perf --locked -p ninjars-cli"
+     }
+    }
+   }
   },
   "amplitude": {
    "campaign": "amplitude-20261102",
    "environment": {
-    "cpu": 156,
-    "started": "2026-11-06T15:46:27Z",
+    "cpu": 147,
+    "started": "2026-11-09T13:30:50Z",
     "loadavg_start": [
-     "140.45",
-     "160.21",
-     "176.33"
+     "254.78",
+     "341.59",
+     "1094.27"
     ],
     "cpu_model": "AMD EPYC 9754 128-Core Processor",
     "rounds": 7,
     "lanes": 32,
     "seed": 20261102,
     "points": "target/stability-20261030/points-003.json",
-    "finished": "2026-11-06T15:46:43Z",
+    "finished": "2026-11-09T13:31:50Z",
     "loadavg_end": [
-     "158.37",
-     "163.49",
-     "177.16"
+     "259.61",
+     "327.35",
+     "1042.27"
     ]
    },
-   "summary_sha256": "2fcd2f7537ef3a1a3bd5994e65a5e499c87478f7388cf43aee9adf18430e53f5"
+   "provenance": {
+    "capture": "030",
+    "build_record": "029",
+    "summary_sha256": "3fc34a6089d997c9b6edcd5cd5ce8524dd290cca5d647fd035abc9ffa037fd27",
+    "build_record_sha256": "19ee8ab20ad462949f4072f15d6ddb05b26ea98f073e3dd9e2e8eb99eab22f72",
+    "host": "itphlies",
+    "tirust": {
+     "head": {
+      "recorded": "df8eaa240c616c95dafd4a9bc9ad72c27a47437c",
+      "commit": "df8eaa240c616c95dafd4a9bc9ad72c27a47437c",
+      "mapped": false,
+      "on_main": true
+     },
+     "head_date": "2026-11-09",
+     "source_tree_dirty": false,
+     "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14) (built from a source tarball)",
+     "rustflags": "-C target-feature=+fma",
+     "profile": "release (thin LTO, codegen-units=1)",
+     "cargo": "cargo build --release --offline -p iregi-rust --example amplitude_timing --features native-f64-abc",
+     "sha256": "ab3dc78af284f28058d7eb9504994739d853d06a32a5d2dab47fb60a52d004d4"
+    },
+    "pins": {
+     "from": "df8eaa240c616c95dafd4a9bc9ad72c27a47437c",
+     "rust_toolchain": "1.97.1",
+     "git": [
+      {
+       "repository": "ValentinHirschi/symbolica",
+       "rev": "dfe6bd97b974b1028dc63071ea165136cd2b0ef5",
+       "crates": [
+        "graphica",
+        "numerica",
+        "symbolica"
+       ]
+      },
+      {
+       "repository": "alphal00p/gammaloop",
+       "rev": "9102f885722e856e30227ed46e685e5c465905f7",
+       "crates": [
+        "dot-parser",
+        "feynkit-amplitude",
+        "feynkit-cff",
+        "feynkit-generator",
+        "feynkit-graph",
+        "feynkit-kinematics",
+        "feynkit-model",
+        "feynkit-py",
+        "feynkit-tensor",
+        "gammaloop-workspace-hack",
+        "idenso",
+        "kurvst",
+        "linnet",
+        "linnet-py",
+        "linnet-render-py",
+        "spenso",
+        "spenso-hep-lib",
+        "spenso-macros",
+        "spynso3",
+        "symbolica-data",
+        "symbolica-notation",
+        "symbolica-utils",
+        "three-dimensional-reps"
+       ]
+      },
+      {
+       "repository": "alphal00p/oneloopmaster",
+       "rev": "bd703d09a78f7849a6b86a07096e6f222fc01193",
+       "crates": [
+        "oneloop"
+       ]
+      },
+      {
+       "repository": "symbolica-dev/symbolica-typst-plugin",
+       "rev": "57b7455b37c30f4f87353c0073e49f5225e937ab",
+       "crates": [
+        "symbolica-typst-plugin"
+       ]
+      }
+     ]
+    },
+    "references": {
+     "collier": {
+      "sha256": "824b376049105aadb36112dc06bdf6650ae3189fa0b6f74d3c5ae5919fdedd36",
+      "flags": [
+       "-O3",
+       "-std=legacy",
+       "-fallow-argument-mismatch",
+       "-Wtabs"
+      ],
+      "archive_sha256": "4f1e6dc1f2eeb399b0835cdd4244d6e51c72b2fcb7d2e1e7e2980288d6c7fe2f",
+      "compiler": "GNU Fortran (GCC) 15.2.0"
+     }
+    }
+   }
   },
   "stability": {
    "campaign": "stability-20261030",
    "points_sha256": "fc1f4fa10f7a37b93cfd9739dd6e271143ea56a41ce1a3cb1283a1aebf8d5039",
+   "setup": {
+    "seed": 20261030,
+    "sqrt_s": 1000.0,
+    "mt2": 29929.0,
+    "mh": 125.0,
+    "mu": 1000.0,
+    "pt_min": 50.0,
+    "dr_min": 0.5
+   },
    "accuracy_metric": "E/A: dimensionally rescaled whole-array max discrepancy over all Cartesian moments and four Laurent slots (weights mu^(rank+4-2N)) against quadruple-precision original IREGI.",
-   "summary_sha256": "b0b137b17e3f5cef64a4a3a41059551a1f7a97afab88fe155264ea30b0b952f5"
-  }
- },
- "tirust_builds": {
-  "timing": {
-   "sha256": "d5862ec9a757073915af372e4565490ab3f86015760882383a35556b8d0fd55b",
-   "git_head": "a0c4884cc5b47e5e6e6c82bc3f1de7719cebdec1",
-   "rustflags": "-C target-feature=+fma",
-   "profile": "release (thin LTO, codegen-units=1)",
-   "cargo": "cargo build --release --offline -p iregi-rust --example direct_timing --features native-f64-abc",
-   "source_tree_dirty": false
-  },
-  "amplitude": {
-   "sha256": "ceaa2303799ccff3569bdcddb750e5a4ab1d9ae5f9d07eafeb6e8f4eccc1cb9a",
-   "git_head": "a0c4884cc5b47e5e6e6c82bc3f1de7719cebdec1",
-   "rustflags": "-C target-feature=+fma",
-   "profile": "release (thin LTO, codegen-units=1)",
-   "cargo": "cargo build --release --offline -p iregi-rust --example amplitude_timing --features native-f64-abc",
-   "source_tree_dirty": false
-  },
-  "stability": {
-   "sha256": "2cc9ddc5790595f186879508c1cd19ffb77be5f422593b101b7c88b8d3883cb8",
-   "git_head": "a0c4884cc5b47e5e6e6c82bc3f1de7719cebdec1",
-   "rustflags": "-C target-feature=+fma",
-   "profile": null,
-   "cargo": "cargo build --release --offline -p iregi-rust --example stability_driver --features native-f64-abc",
-   "source_tree_dirty": false
-  }
- },
- "reference_builds": {
-  "timing": {
-   "iregi": {
-    "sha256": "f63159d71d60ddb120295bbcf4498cd688cb5e9fafe205d614c0026eb337ccd0",
-    "flags": [
-     "-O3",
-     "-std=legacy",
-     "-fallow-argument-mismatch"
-    ]
-   },
-   "collier": {
-    "sha256": "29baa9928840c77e92f2a1a71f84cbaf205371813e9ce8f1232eb2651b6fec9f",
-    "flags": [
-     "-O3",
-     "-std=legacy",
-     "-fallow-argument-mismatch",
-     "-Wtabs"
-    ]
-   },
-   "ninjars": {
-    "sha256": "22d1353dcbb816f8df0bf8e431a7942ff87a87da141b98162b7febef9a31d9d3",
-    "flags": null
-   }
-  },
-  "amplitude": {
-   "collier": {
-    "sha256": "55a6bd7fae67cb4035891d6810a2d0eb8a3050187761536e54e4365c3083a5ea",
-    "flags": [
-     "-O3",
-     "-std=legacy",
-     "-fallow-argument-mismatch",
-     "-Wtabs"
-    ]
-   }
-  },
-  "stability": {
-   "iregi": {
-    "sha256": "cf13ff4f171d1947f9cbfb568867de6b4da8fce25bd21cb96245130456b28a6a",
-    "flags": [
-     "-O3",
-     "-std=legacy",
-     "-fallow-argument-mismatch"
-    ]
-   },
-   "collier": {
-    "sha256": "12b7a408fb7e99d69c94712cd52277b08e7d45ef60a30647870bc2ca3e8b349b",
-    "flags": [
-     "-O3",
-     "-std=legacy",
-     "-fallow-argument-mismatch",
-     "-Wtabs"
-    ]
-   },
-   "ninjars": {
-    "sha256": "22d1353dcbb816f8df0bf8e431a7942ff87a87da141b98162b7febef9a31d9d3",
-    "flags": null
+   "provenance": {
+    "capture": "045",
+    "build_record": "045",
+    "summary_sha256": "a2fda4f6e9f7cfdfda7241d76823df703ed87881f3e254027924939567d99551",
+    "build_record_sha256": "0796b7765467aba19582a6b5850c5bb8b9f3ff4a5dd5e6f8f40ee5315730cf31",
+    "host": "itphlies",
+    "tirust": {
+     "head": {
+      "recorded": "df8eaa240c616c95dafd4a9bc9ad72c27a47437c",
+      "commit": "df8eaa240c616c95dafd4a9bc9ad72c27a47437c",
+      "mapped": false,
+      "on_main": true
+     },
+     "head_date": "2026-11-09",
+     "source_tree_dirty": false,
+     "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14) (built from a source tarball)",
+     "rustflags": "-C target-feature=+fma",
+     "profile": null,
+     "cargo": "cargo build --release --offline -p iregi-rust --example stability_driver --features native-f64-abc",
+     "sha256": "62278c4eafeebfeb762d17c902e2abe3ec5b316d389ec9797ce5ba3be4c40ac5"
+    },
+    "pins": {
+     "from": "df8eaa240c616c95dafd4a9bc9ad72c27a47437c",
+     "rust_toolchain": "1.97.1",
+     "git": [
+      {
+       "repository": "ValentinHirschi/symbolica",
+       "rev": "dfe6bd97b974b1028dc63071ea165136cd2b0ef5",
+       "crates": [
+        "graphica",
+        "numerica",
+        "symbolica"
+       ]
+      },
+      {
+       "repository": "alphal00p/gammaloop",
+       "rev": "9102f885722e856e30227ed46e685e5c465905f7",
+       "crates": [
+        "dot-parser",
+        "feynkit-amplitude",
+        "feynkit-cff",
+        "feynkit-generator",
+        "feynkit-graph",
+        "feynkit-kinematics",
+        "feynkit-model",
+        "feynkit-py",
+        "feynkit-tensor",
+        "gammaloop-workspace-hack",
+        "idenso",
+        "kurvst",
+        "linnet",
+        "linnet-py",
+        "linnet-render-py",
+        "spenso",
+        "spenso-hep-lib",
+        "spenso-macros",
+        "spynso3",
+        "symbolica-data",
+        "symbolica-notation",
+        "symbolica-utils",
+        "three-dimensional-reps"
+       ]
+      },
+      {
+       "repository": "alphal00p/oneloopmaster",
+       "rev": "bd703d09a78f7849a6b86a07096e6f222fc01193",
+       "crates": [
+        "oneloop"
+       ]
+      },
+      {
+       "repository": "symbolica-dev/symbolica-typst-plugin",
+       "rev": "57b7455b37c30f4f87353c0073e49f5225e937ab",
+       "crates": [
+        "symbolica-typst-plugin"
+       ]
+      }
+     ]
+    },
+    "references": {
+     "iregi": {
+      "sha256": "cf13ff4f171d1947f9cbfb568867de6b4da8fce25bd21cb96245130456b28a6a",
+      "flags": [
+       "-O3",
+       "-std=legacy",
+       "-fallow-argument-mismatch"
+      ],
+      "compiler": "GNU Fortran (GCC) 15.2.0"
+     },
+     "collier": {
+      "sha256": "12b7a408fb7e99d69c94712cd52277b08e7d45ef60a30647870bc2ca3e8b349b",
+      "flags": [
+       "-O3",
+       "-std=legacy",
+       "-fallow-argument-mismatch",
+       "-Wtabs"
+      ],
+      "archive_sha256": "4f1e6dc1f2eeb399b0835cdd4244d6e51c72b2fcb7d2e1e7e2980288d6c7fe2f",
+      "compiler": "GNU Fortran (GCC) 15.2.0"
+     },
+     "ninjars": {
+      "sha256": "22d1353dcbb816f8df0bf8e431a7942ff87a87da141b98162b7febef9a31d9d3",
+      "repository": "https://github.com/alphal00p/ninjars",
+      "git_head": "16bd20ae3d9738c7d4b9bf30ede317ca0f6972b7",
+      "upstream_base": "41a4c00e7635e3ab188fc26bacf0aae6941e8082",
+      "repairs": [
+       "16bd20a Read JSON numbers with correct rounding (serde_json float_roundtrip)"
+      ],
+      "cargo": "cargo build --profile perf --locked -p ninjars-cli"
+     },
+     "quad_reference": {
+      "sha256": "283560d64b6588e944fb641b7ed6f128f5d6667b1f334eae2acdb8bfcc7685c9"
+     }
+    }
    }
   }
  },
@@ -165,154 +410,186 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 0.36201189990480076,
+      "mode": null,
+      "us": 0.37679255,
       "lanes": {
        "success": 1
       },
-      "error": 0.0
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 0.3483269733842129,
-      "lanes": {
-       "success": 1
-      },
-      "error": 0.0
+      "error": 0.0,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 0.3540432798747233,
+      "mode": null,
+      "us": 0.3775475116610771,
       "lanes": {
        "success": 1
       },
-      "error": 0.0
+      "error": 0.0,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 0.7790003992812936,
+      "mode": "PV",
+      "us": 0.7554791021671826,
       "lanes": {
        "success": 1
       },
-      "error": 0.0
+      "error": 0.0,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 0.39221406178750573,
+      "mode": "mode1-ten6-perm0",
+      "us": 0.38871402828777374,
       "lanes": {
        "success": 1
       },
-      "error": 0.0
+      "error": 0.0,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 0.24873340606689454,
+      "mode": null,
+      "us": 0.25290042877197266,
       "lanes": {
        "success": 1
       },
-      "error": 1.4835356363635178e-16
+      "error": 1.4835356363635178e-16,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "fast"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.46681096334236205,
-       "ci99": [
-        0.46209028692823084,
-        0.4724172421514004
-       ],
-       "pairs": 11
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.4995528328268598,
+        "ci99": [
+         0.4891001377185254,
+         0.5113611518501538
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.9270228441538287,
-       "ci99": [
-        0.9203916515139973,
-        0.9370069596923205
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.9691824935115958,
+        "ci99": [
+         0.9586978968668779,
+         0.9818937737097239
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 1.420060807089218,
-       "ci99": [
-        1.3509546057641602,
-        1.4460431527402957
-       ],
-       "pairs": 11
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 1.4957927624265697,
+        "ci99": [
+         1.3959162983342968,
+         1.5125866219282917
+        ],
+        "pairs": 11
+       }
       }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 0.17335704097510374,
+      "mode": null,
+      "us": 0.18092258369330455,
       "lanes": {
        "success": 32
       },
-      "error": 0.0
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 0.17362687029330165,
-      "lanes": {
-       "success": 32
-      },
-      "error": 0.0
+      "error": 0.0,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 0.17859176443106312,
+      "mode": null,
+      "us": 0.18525725108225108,
       "lanes": {
        "success": 32
       },
-      "error": 0.0
+      "error": 0.0,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 0.7914172770182292,
+      "mode": "PV",
+      "us": 0.8194601618705036,
       "lanes": {
        "success": 32
       },
-      "error": 0.0
+      "error": 0.0,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 0.4152761526298269,
+      "mode": "mode1-ten6-perm0",
+      "us": 0.4046336493679308,
       "lanes": {
        "success": 32
       },
-      "error": 0.0
+      "error": 0.0,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 0.12113285827636718,
+      "mode": null,
+      "us": 0.12610280990600586,
       "lanes": {
        "success": 32
       },
-      "error": 1.4835356363635178e-16
+      "error": 1.4835356363635178e-16,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "fast"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.21877991011074793,
-       "ci99": [
-        0.2155168560935849,
-        0.2203335390440357
-       ],
-       "pairs": 7
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.2207826470542873,
+        "ci99": [
+         0.2149762944991369,
+         0.22465207190865713
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.4169423156847677,
-       "ci99": [
-        0.4140078878739916,
-        0.42080994955374096
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.44616550613367334,
+        "ci99": [
+         0.44288871397318846,
+         0.44989842127199536
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 1.4722654509630202,
-       "ci99": [
-        1.4299491828943094,
-        1.4897910101676388
-       ],
-       "pairs": 7
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 1.4897188169672197,
+        "ci99": [
+         1.4231092027476762,
+         1.516878868546638
+        ],
+        "pairs": 7
+       }
       }
      }
     }
@@ -330,137 +607,151 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 2.956905920519059,
+      "mode": null,
+      "us": 3.0159859601449277,
       "lanes": {
        "success": 1
       },
-      "error": 1.5689172819682284e-20
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 3.1209008810572687,
-      "lanes": {
-       "success": 1
-      },
-      "error": 1.5689172819682284e-20
+      "error": 1.5689172819682284e-20,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 3.5525127830533236,
+      "mode": null,
+      "us": 3.4115264108352146,
       "lanes": {
        "success": 1
       },
-      "error": 1.5689172819682284e-20
+      "error": 1.5689172819682284e-20,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 23.38982664756447,
+      "mode": "Hybrid",
+      "us": 23.418920679886686,
       "lanes": {
        "success": 1
       },
-      "error": 3.765401476723748e-19
+      "error": 3.765401476723748e-19,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 4.662863357664233,
+      "mode": "mode2-ten6-perm0",
+      "us": 4.416806376133373,
       "lanes": {
        "success": 1
       },
-      "error": 1.5689172819682284e-20
+      "error": 1.5689172819682284e-20,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.1257874273101196,
-       "ci99": [
-        0.12526739202294518,
-        0.12700722014395818
-       ],
-       "pairs": 11
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.12858750486309617,
+        "ci99": [
+         0.12681059976686596,
+         0.1302111820559637
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.6344183992121393,
-       "ci99": [
-        0.6271578877889499,
-        0.6362967322336309
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.6812372925826284,
+        "ci99": [
+         0.6731738387369764,
+         0.6904095594229909
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": null
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 2.706522686298077,
+      "mode": null,
+      "us": 2.6994750548245614,
       "lanes": {
        "success": 32
       },
-      "error": 1.5689172819682284e-20
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 2.686293168604651,
-      "lanes": {
-       "success": 32
-      },
-      "error": 1.5689172819682284e-20
+      "error": 1.5689172819682284e-20,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 3.0095340169270837,
+      "mode": null,
+      "us": 2.967272699004975,
       "lanes": {
        "success": 32
       },
-      "error": 1.5689172819682284e-20
+      "error": 1.5689172819682284e-20,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 23.42083173076923,
+      "mode": "Hybrid",
+      "us": 24.259265625,
       "lanes": {
        "success": 32
       },
-      "error": 3.765401476723748e-19
+      "error": 3.765401476723748e-19,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 4.754900826446281,
+      "mode": "mode2-ten6-perm0",
+      "us": 4.552442327235773,
       "lanes": {
        "success": 32
       },
-      "error": 1.5689172819682284e-20
+      "error": 1.5689172819682284e-20,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.11536417729580248,
-       "ci99": [
-        0.11219963312005729,
-        0.1169566331247481
-       ],
-       "pairs": 7
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.1118936986112315,
+        "ci99": [
+         0.10688947223275333,
+         0.11652879908128397
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.5700912266251935,
-       "ci99": [
-        0.5670743451489821,
-        0.5776435057520589
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.5869069879716828,
+        "ci99": [
+         0.5748329652298578,
+         0.6378595285321159
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": null
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     }
    },
@@ -478,154 +769,186 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 0.8657401693539033,
+      "mode": null,
+      "us": 0.9234208846329229,
       "lanes": {
        "success": 1
       },
-      "error": 4.415197605258389e-16
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 0.8794987900120999,
-      "lanes": {
-       "success": 1
-      },
-      "error": 4.415197605258389e-16
+      "error": 4.415197605258389e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 0.8986674346605228,
+      "mode": null,
+      "us": 0.9192380240493987,
       "lanes": {
        "success": 1
       },
-      "error": 4.415197605258389e-16
+      "error": 4.415197605258389e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 3.13675205327414,
+      "mode": "Hybrid",
+      "us": 3.196831096911608,
       "lanes": {
        "success": 1
       },
-      "error": 2.1654153860184458e-16
+      "error": 2.1654153860184458e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 1.1245194178203763,
+      "mode": "mode1-ten6-perm0",
+      "us": 1.1826063007597591,
       "lanes": {
        "success": 1
       },
-      "error": 1.1080177429756723e-15
+      "error": 1.1080177429756723e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 1.0800984802246094,
+      "mode": null,
+      "us": 1.1528410034179688,
       "lanes": {
        "success": 1
       },
-      "error": 5.473677838676988e-16
+      "error": 5.473677838676988e-16,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "fast"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.27551422763475086,
-       "ci99": [
-        0.2748196015940302,
-        0.27910815628222035
-       ],
-       "pairs": 11
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.2888330004621245,
+        "ci99": [
+         0.27637324178508516,
+         0.29450277515413376
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.7696862532680272,
-       "ci99": [
-        0.7650843749664746,
-        0.7788943703372828
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.7824796575660011,
+        "ci99": [
+         0.7742089454383219,
+         0.7926140543071778
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.8438962440782192,
-       "ci99": [
-        0.8138387506747004,
-        0.8473373280827593
-       ],
-       "pairs": 11
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.7957732485929686,
+        "ci99": [
+         0.7793746275162241,
+         0.8384536901918422
+        ],
+        "pairs": 11
+       }
       }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 0.6191082084276017,
+      "mode": null,
+      "us": 0.6825218052738337,
       "lanes": {
        "success": 32
       },
-      "error": 4.415197605258389e-16
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 0.6202460317460317,
-      "lanes": {
-       "success": 32
-      },
-      "error": 4.415197605258389e-16
+      "error": 4.415197605258389e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 0.6372920171113688,
+      "mode": null,
+      "us": 0.697721347799511,
       "lanes": {
        "success": 32
       },
-      "error": 4.415197605258389e-16
+      "error": 4.415197605258389e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 3.0421525735294117,
+      "mode": "Hybrid",
+      "us": 3.1882030414438502,
       "lanes": {
        "success": 32
       },
-      "error": 2.1654153860184458e-16
+      "error": 2.1654153860184458e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 1.1328363175675678,
+      "mode": "mode1-ten6-perm0",
+      "us": 1.2005257423371647,
       "lanes": {
        "success": 32
       },
-      "error": 1.1080177429756723e-15
+      "error": 1.1080177429756723e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 0.5960175018310547,
+      "mode": null,
+      "us": 0.6165741882324218,
       "lanes": {
        "success": 32
       },
-      "error": 5.473677838676988e-16
+      "error": 5.473677838676988e-16,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "fast"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.20445417826622844,
-       "ci99": [
-        0.2004863249835322,
-        0.20616374134662285
-       ],
-       "pairs": 7
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.21236759985782927,
+        "ci99": [
+         0.20943741495560622,
+         0.22021231591876866
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.5476702759366592,
-       "ci99": [
-        0.545889743479806,
-        0.5534563928228248
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.5697213019102463,
+        "ci99": [
+         0.5562747842255813,
+         0.6019727019803064
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 1.0687565101649197,
-       "ci99": [
-        1.0571213517354225,
-        1.0755638623977875
-       ],
-       "pairs": 7
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 1.1145909559567166,
+        "ci99": [
+         1.0633835562358316,
+         1.1409295049819121
+        ],
+        "pairs": 7
+       }
       }
      }
     }
@@ -644,137 +967,151 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 4.570998957247133,
+      "mode": null,
+      "us": 4.565030285035629,
       "lanes": {
        "success": 1
       },
-      "error": 4.415197605258389e-16
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 4.599665256478055,
-      "lanes": {
-       "success": 1
-      },
-      "error": 4.415197605258389e-16
+      "error": 4.415197605258389e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 4.903591006423983,
+      "mode": null,
+      "us": 5.000582129481006,
       "lanes": {
        "success": 1
       },
-      "error": 4.415197605258389e-16
+      "error": 4.415197605258389e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 386.0478823529412,
+      "mode": "IBP",
+      "us": 387.84217647058824,
       "lanes": {
        "success": 1
       },
-      "error": 2.1654153860184458e-16
+      "error": 2.1654153860184458e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 8.545483309143687,
+      "mode": "mode2-ten6-perm0",
+      "us": 8.63955397871262,
       "lanes": {
        "success": 1
       },
-      "error": 2.249782219242109e-16
+      "error": 2.249782219242109e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.01184127928876643,
-       "ci99": [
-        0.011716726304408558,
-        0.011892176177987728
-       ],
-       "pairs": 11
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.011759138257543244,
+        "ci99": [
+         0.011640471341448744,
+         0.011871343804987913
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.5349230349096213,
-       "ci99": [
-        0.5304445354431411,
-        0.5391798785714454
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.5265705987891207,
+        "ci99": [
+         0.5226387695348417,
+         0.5373129573444521
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": null
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 4.15336125,
+      "mode": null,
+      "us": 4.121301945364238,
       "lanes": {
        "success": 32
       },
-      "error": 4.415197605258389e-16
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 4.086683510638298,
-      "lanes": {
-       "success": 32
-      },
-      "error": 4.415197605258389e-16
+      "error": 4.415197605258389e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 4.402930908203125,
+      "mode": null,
+      "us": 4.4683083677685955,
       "lanes": {
        "success": 32
       },
-      "error": 4.415197605258389e-16
+      "error": 4.415197605258389e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 394.784453125,
+      "mode": "IBP",
+      "us": 396.088796875,
       "lanes": {
        "success": 32
       },
-      "error": 2.1654153860184458e-16
+      "error": 2.1654153860184458e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 8.629205051369864,
+      "mode": "mode2-ten6-perm0",
+      "us": 8.656503852739727,
       "lanes": {
        "success": 32
       },
-      "error": 2.249782219242109e-16
+      "error": 2.249782219242109e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.010517562998066082,
-       "ci99": [
-        0.009427715470039141,
-        0.010569731342292152
-       ],
-       "pairs": 7
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.010449347548559319,
+        "ci99": [
+         0.01034545975965425,
+         0.01057090628688594
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.4816146233262479,
-       "ci99": [
-        0.47834997729829326,
-        0.4854146826520961
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.4766463609427236,
+        "ci99": [
+         0.4285617205593493,
+         0.48295839040092026
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": null
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     }
    },
@@ -793,154 +1130,186 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 3.756802389147601,
+      "mode": null,
+      "us": 3.774239106634552,
       "lanes": {
        "success": 1
       },
-      "error": 4.421364192039781e-15
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 3.778845007739938,
-      "lanes": {
-       "success": 1
-      },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 3.783211757400124,
+      "mode": null,
+      "us": 3.7888573839662447,
       "lanes": {
        "success": 1
       },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 24.807680303030303,
+      "mode": "Hybrid",
+      "us": 25.321101321585903,
       "lanes": {
        "success": 1
       },
-      "error": 1.856444430998122e-15
+      "error": 1.856444430998122e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 8.27066841278156,
+      "mode": "mode1-ten6-perm0",
+      "us": 8.420146318732526,
       "lanes": {
        "success": 1
       },
-      "error": 6.961110662644009e-15
+      "error": 6.961110662644009e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 46.201345703125,
+      "mode": null,
+      "us": 46.7902109375,
       "lanes": {
        "success": 1
       },
-      "error": 7.91546060614576e-15
+      "error": 7.91546060614576e-15,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.1507895065657509,
-       "ci99": [
-        0.14992176899595525,
-        0.1523815393606952
-       ],
-       "pairs": 11
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.14927076120085664,
+        "ci99": [
+         0.14688265736948256,
+         0.15038736089027957
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.45470653721145576,
-       "ci99": [
-        0.45103347149024653,
-        0.4559241940753997
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.4476625346801775,
+        "ci99": [
+         0.44278966702834277,
+         0.45030958193709375
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.08178105836060738,
-       "ci99": [
-        0.08044218975387532,
-        0.08297830171857343
-       ],
-       "pairs": 11
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.08037723374537815,
+        "ci99": [
+         0.07755732010907687,
+         0.08276849219601835
+        ],
+        "pairs": 11
+       }
       }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 3.541184210526316,
+      "mode": null,
+      "us": 3.5085051491477275,
       "lanes": {
        "success": 32
       },
-      "error": 4.421364192039781e-15
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 3.5567555147058822,
-      "lanes": {
-       "success": 32
-      },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 3.573978794642857,
+      "mode": null,
+      "us": 3.5431097705696204,
       "lanes": {
        "success": 32
       },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 25.1889453125,
+      "mode": "PV",
+      "us": 25.53613,
       "lanes": {
        "success": 32
       },
-      "error": 1.856444430998122e-15
+      "error": 1.856444430998122e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 8.304997944078947,
+      "mode": "mode1-ten6-perm0",
+      "us": 8.419601883561644,
       "lanes": {
        "success": 32
       },
-      "error": 6.961110662644009e-15
+      "error": 6.961110662644009e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 37.4077822265625,
+      "mode": null,
+      "us": 38.08001953125,
       "lanes": {
        "success": 32
       },
-      "error": 7.91546060614576e-15
+      "error": 7.91546060614576e-15,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.14061105368148585,
-       "ci99": [
-        0.13935102495537963,
-        0.19201058553187605
-       ],
-       "pairs": 7
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.13866168551508257,
+        "ci99": [
+         0.1355846438104428,
+         0.14050226308362807
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.4282665809486376,
-       "ci99": [
-        0.42162162073899834,
-        0.5805774605017858
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.4176628657296148,
+        "ci99": [
+         0.3974580000464246,
+         0.42844918006133803
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.0955410500680537,
-       "ci99": [
-        0.09255926050450333,
-        0.09717525929899198
-       ],
-       "pairs": 7
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.09376278992076922,
+        "ci99": [
+         0.09083481840190105,
+         0.09524224481411304
+        ],
+        "pairs": 7
+       }
       }
      }
     }
@@ -960,154 +1329,186 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 4.355086393088553,
+      "mode": null,
+      "us": 4.416083508036339,
       "lanes": {
        "success": 1
       },
-      "error": 4.421364192039781e-15
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 4.3339044142051115,
-      "lanes": {
-       "success": 1
-      },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 4.413062631210637,
+      "mode": null,
+      "us": 4.478864786695589,
       "lanes": {
        "success": 1
       },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 67.15592446043165,
+      "mode": "PV",
+      "us": 67.61141637010675,
       "lanes": {
        "success": 1
       },
-      "error": 1.856444430998122e-15
+      "error": 1.856444430998122e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 10.663423819742489,
+      "mode": "mode1-ten6-perm0",
+      "us": 10.85608116113744,
       "lanes": {
        "success": 1
       },
-      "error": 6.961110662644009e-15
+      "error": 6.961110662644009e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 72.884130859375,
+      "mode": null,
+      "us": 73.7975078125,
       "lanes": {
        "success": 1
       },
-      "error": 6.0013573375130906e-15
+      "error": 6.0013573375130906e-15,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.06446007988926471,
-       "ci99": [
-        0.06266628257078223,
-        0.0655647889042663
-       ],
-       "pairs": 11
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.06535377194789674,
+        "ci99": [
+         0.06426511504993677,
+         0.06729994851881707
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.4090577101084855,
-       "ci99": [
-        0.400132271220507,
-        0.41416989595165604
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.4055770310127891,
+        "ci99": [
+         0.3926466095503876,
+         0.4151651860689683
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.06091403196453905,
-       "ci99": [
-        0.05972095102322346,
-        0.0611123632724946
-       ],
-       "pairs": 11
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.06052605787538865,
+        "ci99": [
+         0.059479706193348546,
+         0.061041180868881904
+        ],
+        "pairs": 11
+       }
       }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 4.08585304054054,
+      "mode": null,
+      "us": 4.06316258445946,
       "lanes": {
        "success": 32
       },
-      "error": 4.421364192039781e-15
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 4.182444563356165,
-      "lanes": {
-       "success": 32
-      },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 4.100705782312925,
+      "mode": null,
+      "us": 4.118760488013699,
       "lanes": {
        "success": 32
       },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 66.15836875,
+      "mode": "PV",
+      "us": 67.60868055555557,
       "lanes": {
        "success": 32
       },
-      "error": 1.856444430998122e-15
+      "error": 1.856444430998122e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 10.717216145833333,
+      "mode": "mode1-ten6-perm0",
+      "us": 10.795510227272727,
       "lanes": {
        "success": 32
       },
-      "error": 6.961110662644009e-15
+      "error": 6.961110662644009e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 61.73586328125,
+      "mode": null,
+      "us": 62.97650781250001,
       "lanes": {
        "success": 32
       },
-      "error": 6.0013573375130906e-15
+      "error": 6.0013573375130906e-15,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.06168376295871603,
-       "ci99": [
-        0.060783450164657984,
-        0.062474186016308414
-       ],
-       "pairs": 7
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.05985299303121108,
+        "ci99": [
+         0.057327630705743086,
+         0.060741461980068356
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.3819597898550463,
-       "ci99": [
-        0.36108856260587335,
-        0.3851343474875054
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.3791636795110429,
+        "ci99": [
+         0.3701617442818752,
+         0.38511502145803883
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.0662693011055801,
-       "ci99": [
-        0.06593472248437457,
-        0.06692361674286451
-       ],
-       "pairs": 7
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.06540153830498964,
+        "ci99": [
+         0.06436032666189531,
+         0.06675996273820872
+        ],
+        "pairs": 7
+       }
       }
      }
     }
@@ -1127,137 +1528,151 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 8.550809523809523,
+      "mode": null,
+      "us": 8.650440690690692,
       "lanes": {
        "success": 1
       },
-      "error": 4.421364192039781e-15
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 8.547523066004258,
-      "lanes": {
-       "success": 1
-      },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 8.96155737704918,
+      "mode": null,
+      "us": 9.053108745247147,
       "lanes": {
        "success": 1
       },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 2701.51375,
+      "mode": "IBP",
+      "us": 2705.26225,
       "lanes": {
        "success": 1
       },
-      "error": 1.856444430998122e-15
+      "error": 1.856444430998122e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 50.64942391304348,
+      "mode": "mode1-ten6-perm0",
+      "us": 51.296461971830986,
       "lanes": {
        "success": 1
       },
-      "error": 6.961110662644009e-15
+      "error": 6.961110662644009e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.0031610155337668277,
-       "ci99": [
-        0.003144213950897359,
-        0.0032011828280251358
-       ],
-       "pairs": 11
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.0031853017008891113,
+        "ci99": [
+         0.0031707831060084793,
+         0.0031950672078753122
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.16875541561948892,
-       "ci99": [
-        0.16731640332622486,
-        0.16974589348612362
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.16876763294692188,
+        "ci99": [
+         0.16761323258717667,
+         0.17064522838651747
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": null
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 8.278058277027027,
+      "mode": null,
+      "us": 8.286159674657535,
       "lanes": {
        "success": 32
       },
-      "error": 4.421364192039781e-15
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 8.235600892857143,
-      "lanes": {
-       "success": 32
-      },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 8.497711267605633,
+      "mode": null,
+      "us": 8.499639756944445,
       "lanes": {
        "success": 32
       },
-      "error": 4.421364192039781e-15
+      "error": 4.421364192039781e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 2760.37865625,
+      "mode": "IBP",
+      "us": 2751.1209375,
       "lanes": {
        "success": 32
       },
-      "error": 1.856444430998122e-15
+      "error": 1.856444430998122e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 51.06372115384615,
+      "mode": "mode1-ten6-perm0",
+      "us": 51.43492447916667,
       "lanes": {
        "success": 32
       },
-      "error": 6.961110662644009e-15
+      "error": 6.961110662644009e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.0030027829591775285,
-       "ci99": [
-        0.002978785141139912,
-        0.0030213764718769734
-       ],
-       "pairs": 7
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.0029998262979125754,
+        "ci99": [
+         0.002934314212012564,
+         0.0030768316839309426
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.16221510398224243,
-       "ci99": [
-        0.16114609456977144,
-        0.16300309726808027
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.15962920126666974,
+        "ci99": [
+         0.138715706416095,
+         0.16527671387018267
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": null
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     }
    },
@@ -1277,154 +1692,186 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 32.54216304347826,
+      "mode": null,
+      "us": 31.85913913043478,
       "lanes": {
        "success": 1
       },
-      "error": 1.5594865891229013e-14
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 32.16470383912249,
-      "lanes": {
-       "success": 1
-      },
-      "error": 1.5594865891229013e-14
+      "error": 1.5594865891229013e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 32.51134963768116,
+      "mode": null,
+      "us": 31.814316254416962,
       "lanes": {
        "success": 1
       },
-      "error": 1.5594865891229013e-14
+      "error": 1.5594865891229013e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 532.9954594594594,
+      "mode": "Hybrid",
+      "us": 542.0332631578947,
       "lanes": {
        "success": 1
       },
-      "error": 1.037176972611101e-14
+      "error": 1.037176972611101e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 50.425398734177215,
+      "mode": "mode1-ten6-perm0",
+      "us": 51.222451327433625,
       "lanes": {
        "success": 1
       },
-      "error": 9.7398943650474e-15
+      "error": 9.7398943650474e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 261.81421875,
+      "mode": null,
+      "us": 262.859125,
       "lanes": {
        "success": 1
       },
-      "error": 8.327823796866087e-14
+      "error": 8.327823796866087e-14,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.06100398015813272,
-       "ci99": [
-        0.060170655237193754,
-        0.06183628434311593
-       ],
-       "pairs": 11
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.05943722344492051,
+        "ci99": [
+         0.05877709228548616,
+         0.060563384193681805
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.6450692582873034,
-       "ci99": [
-        0.6385242002308829,
-        0.6528868664218179
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.6242988012692847,
+        "ci99": [
+         0.6118038352685109,
+         0.6347976308269848
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.12447304863116097,
-       "ci99": [
-        0.12308117758367433,
-        0.12610510451693158
-       ],
-       "pairs": 11
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.12114673803152108,
+        "ci99": [
+         0.11836391476406176,
+         0.12324269855652997
+        ],
+        "pairs": 11
+       }
       }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 31.620146875,
+      "mode": null,
+      "us": 32.69648958333333,
       "lanes": {
        "success": 32
       },
-      "error": 1.5594865891229013e-14
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 31.630065789473683,
-      "lanes": {
-       "success": 32
-      },
-      "error": 1.5594865891229013e-14
+      "error": 1.5594865891229013e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 31.864352430555556,
+      "mode": null,
+      "us": 32.4446328125,
       "lanes": {
        "success": 32
       },
-      "error": 1.5594865891229013e-14
+      "error": 1.5594865891229013e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 529.819375,
+      "mode": "PV",
+      "us": 533.7209375,
       "lanes": {
        "success": 32
       },
-      "error": 1.037176972611101e-14
+      "error": 1.037176972611101e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 50.17242067307692,
+      "mode": "mode1-ten6-perm0",
+      "us": 52.2877139423077,
       "lanes": {
        "success": 32
       },
-      "error": 9.7398943650474e-15
+      "error": 9.7398943650474e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 233.03425,
+      "mode": null,
+      "us": 253.20260156250004,
       "lanes": {
        "success": 32
       },
-      "error": 8.327823796866087e-14
+      "error": 8.327823796866087e-14,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.059787548799811976,
-       "ci99": [
-        0.05903393750776716,
-        0.06071542942500647
-       ],
-       "pairs": 7
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.06063694399701571,
+        "ci99": [
+         0.05901712888861237,
+         0.06154995712681517
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.6302296451079491,
-       "ci99": [
-        0.6209824452185466,
-        0.6354721912109913
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.6190972632747336,
+        "ci99": [
+         0.6151934809378654,
+         0.6476044818486623
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.13708457322294618,
-       "ci99": [
-        0.1328557869350656,
-        0.138146203599676
-       ],
-       "pairs": 7
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.12925825868017116,
+        "ci99": [
+         0.12050493091710494,
+         0.1395678512918752
+        ],
+        "pairs": 7
+       }
       }
      }
     }
@@ -1445,154 +1892,186 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 49.38807386363636,
+      "mode": null,
+      "us": 48.92206705539358,
       "lanes": {
        "success": 1
       },
-      "error": 1.5992399267703864e-14
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 48.51703488372093,
-      "lanes": {
-       "success": 1
-      },
-      "error": 1.5992399267703864e-14
+      "error": 1.5992399267703864e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 48.92031444759207,
+      "mode": null,
+      "us": 49.281920118343194,
       "lanes": {
        "success": 1
       },
-      "error": 1.5992399267703864e-14
+      "error": 1.5992399267703864e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 12484.122,
+      "mode": "IBP",
+      "us": 12639.747,
       "lanes": {
        "success": 1
       },
-      "error": 1.0439792232228704e-14
+      "error": 1.0439792232228704e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 265.32044,
+      "mode": "mode1-ten6-perm0",
+      "us": 272.74654285714286,
       "lanes": {
        "success": 1
       },
-      "error": 9.7398943650474e-15
+      "error": 9.7398943650474e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 1455.6735625,
+      "mode": null,
+      "us": 1472.937875,
       "lanes": {
        "success": 1
       },
-      "error": 1.5882143433474727e-12
+      "error": 1.5882143433474727e-12,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.00395575498548549,
-       "ci99": [
-        0.003920471029417992,
-        0.0039824123978849015
-       ],
-       "pairs": 11
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.0038466852603155246,
+        "ci99": [
+         0.003803561526475649,
+         0.003892360263891559
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.18683341812756724,
-       "ci99": [
-        0.18436632556973398,
-        0.18783423157617937
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.17790279865096498,
+        "ci99": [
+         0.17475015861573748,
+         0.1805722975024816
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.03354042603785223,
-       "ci99": [
-        0.03325387834439012,
-        0.03444223803159761
-       ],
-       "pairs": 11
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.033521120790875665,
+        "ci99": [
+         0.03305311852043817,
+         0.03369277125250765
+        ],
+        "pairs": 11
+       }
       }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 48.90233522727273,
+      "mode": null,
+      "us": 48.00451420454546,
       "lanes": {
        "success": 32
       },
-      "error": 1.5992399267703864e-14
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 48.62562784090909,
-      "lanes": {
-       "success": 32
-      },
-      "error": 1.5992399267703864e-14
+      "error": 1.5992399267703864e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 48.860943181818186,
+      "mode": null,
+      "us": 48.47005681818182,
       "lanes": {
        "success": 32
       },
-      "error": 1.5992399267703864e-14
+      "error": 1.5992399267703864e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 12621.99365625,
+      "mode": "IBP",
+      "us": 12854.70453125,
       "lanes": {
        "success": 32
       },
-      "error": 1.0439792232228704e-14
+      "error": 1.0439792232228704e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 266.4445416666667,
+      "mode": "mode1-ten6-perm0",
+      "us": 268.01578125,
       "lanes": {
        "success": 32
       },
-      "error": 9.7398943650474e-15
+      "error": 9.7398943650474e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 1403.55865625,
+      "mode": null,
+      "us": 1422.058,
       "lanes": {
        "success": 32
       },
-      "error": 1.5882143433474727e-12
+      "error": 1.5882143433474727e-12,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.003885527576888586,
-       "ci99": [
-        0.0038556685966369703,
-        0.004000283339813789
-       ],
-       "pairs": 7
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.003746546681280691,
+        "ci99": [
+         0.00358434353520105,
+         0.004159918607250225
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.18464310966162265,
-       "ci99": [
-        0.18301755366968145,
-        0.18698114930900617
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.17870634693261175,
+        "ci99": [
+         0.17392812467167257,
+         0.20070570731239593
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.03481434947186936,
-       "ci99": [
-        0.03297104245163416,
-        0.03544637407986338
-       ],
-       "pairs": 7
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.03419726701285345,
+        "ci99": [
+         0.03207064759416886,
+         0.03453974172016176
+        ],
+        "pairs": 7
+       }
       }
      }
     }
@@ -1614,154 +2093,186 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 116.26011585365855,
+      "mode": null,
+      "us": 117.86669277108433,
       "lanes": {
        "success": 1
       },
-      "error": 4.685450964102931e-12
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 116.86653703703703,
-      "lanes": {
-       "success": 1
-      },
-      "error": 4.685450964102931e-12
+      "error": 4.685450964102931e-12,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 117.13530487804877,
+      "mode": null,
+      "us": 117.75773099415206,
       "lanes": {
        "success": 1
       },
-      "error": 4.685450964102931e-12
+      "error": 4.685450964102931e-12,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 8723.899666666666,
+      "mode": "Hybrid",
+      "us": 8726.312666666667,
       "lanes": {
        "success": 1
       },
-      "error": 9.657452317091753e-12
+      "error": 9.657452317091753e-12,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 300.231078125,
+      "mode": "mode1-ten6-perm0",
+      "us": 303.2923076923077,
       "lanes": {
        "success": 1
       },
-      "error": 1.1008377788267852e-11
+      "error": 1.1008377788267852e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 729.8189375,
+      "mode": null,
+      "us": 734.151125,
       "lanes": {
        "success": 1
       },
-      "error": 8.498957013657075e-12
+      "error": 8.498957013657075e-12,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.013306842074713755,
-       "ci99": [
-        0.013099051935032989,
-        0.013329425086980873
-       ],
-       "pairs": 11
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.013479615865840502,
+        "ci99": [
+         0.013321221738583572,
+         0.013750039678950969
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.3860185965208508,
-       "ci99": [
-        0.38285922643287695,
-        0.3894307619592009
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.39078933494861107,
+        "ci99": [
+         0.38574004346492186,
+         0.39613522514063043
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.16051779398356364,
-       "ci99": [
-        0.15922993847831715,
-        0.16110825717522198
-       ],
-       "pairs": 11
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.16040864072469654,
+        "ci99": [
+         0.15914057132829817,
+         0.16183711106943152
+        ],
+        "pairs": 11
+       }
       }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 118.98893125,
+      "mode": null,
+      "us": 120.85511874999999,
       "lanes": {
        "success": 32
       },
-      "error": 4.685450964102931e-12
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 119.00461874999999,
-      "lanes": {
-       "success": 32
-      },
-      "error": 4.685450964102931e-12
+      "error": 4.685450964102931e-12,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 119.04855624999999,
+      "mode": null,
+      "us": 119.1561125,
       "lanes": {
        "success": 32
       },
-      "error": 4.685450964102931e-12
+      "error": 4.685450964102931e-12,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 8817.15375,
+      "mode": "Hybrid",
+      "us": 8798.7860625,
       "lanes": {
        "success": 32
       },
-      "error": 9.657452317091753e-12
+      "error": 9.657452317091753e-12,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 301.9638541666667,
+      "mode": "mode1-ten6-perm0",
+      "us": 305.8138645833333,
       "lanes": {
        "success": 32
       },
-      "error": 1.1008377788267852e-11
+      "error": 1.1008377788267852e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 711.361375,
+      "mode": null,
+      "us": 722.6373125,
       "lanes": {
        "success": 32
       },
-      "error": 8.498957013657075e-12
+      "error": 8.498957013657075e-12,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.013605303894127965,
-       "ci99": [
-        0.013423685017605083,
-        0.013802848054151036
-       ],
-       "pairs": 7
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.013593352075093088,
+        "ci99": [
+         0.013550384590541288,
+         0.014255569502318492
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.39485746440872177,
-       "ci99": [
-        0.3786298257299823,
-        0.39885779933127513
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.39511042342720015,
+        "ci99": [
+         0.38908813242923757,
+         0.41015702941035315
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.1679918043853786,
-       "ci99": [
-        0.1642399424384552,
-        0.16939200910631286
-       ],
-       "pairs": 7
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.16521668563353814,
+        "ci99": [
+         0.16003009323306402,
+         0.16598283281285858
+        ],
+        "pairs": 7
+       }
       }
      }
     }
@@ -1783,154 +2294,186 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 153.65785714285713,
+      "mode": null,
+      "us": 153.16215322580646,
       "lanes": {
        "success": 1
       },
-      "error": 1.8197193898203026e-11
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 153.30714285714288,
-      "lanes": {
-       "success": 1
-      },
-      "error": 1.8197193898203026e-11
+      "error": 1.8197193898203026e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 152.0922125984252,
+      "mode": null,
+      "us": 153.91969230769232,
       "lanes": {
        "success": 1
       },
-      "error": 1.8197193898203026e-11
+      "error": 1.8197193898203026e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 46123.202,
+      "mode": "IBP",
+      "us": 46599.931,
       "lanes": {
        "success": 1
       },
-      "error": 3.7373873467236054e-11
+      "error": 3.7373873467236054e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 1068.5296842105263,
+      "mode": "mode1-ten6-perm1",
+      "us": 1077.3938333333333,
       "lanes": {
        "success": 1
       },
-      "error": 4.267443941902613e-11
+      "error": 4.267443941902613e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 1749.711625,
+      "mode": null,
+      "us": 1780.2216875,
       "lanes": {
        "success": 1
       },
-      "error": 2.3316645311547095e-11
+      "error": 2.3316645311547095e-11,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.0033369938170874957,
-       "ci99": [
-        0.0032537607102143726,
-        0.0033488187165385225
-       ],
-       "pairs": 11
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.0032775697076208262,
+        "ci99": [
+         0.00323663015585761,
+         0.003309096166385901
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.1439454703124594,
-       "ci99": [
-        0.13372565905309045,
-        0.1456555574003033
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.14254271542002717,
+        "ci99": [
+         0.1405986485437394,
+         0.14450031079480788
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.08695849189724683,
-       "ci99": [
-        0.08517365567696304,
-        0.08744135855345252
-       ],
-       "pairs": 11
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.08657086708514829,
+        "ci99": [
+         0.08573696029469238,
+         0.08782442176603913
+        ],
+        "pairs": 11
+       }
       }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 155.2968125,
+      "mode": null,
+      "us": 153.2618828125,
       "lanes": {
        "success": 32
       },
-      "error": 1.8197193898203026e-11
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 153.7753203125,
-      "lanes": {
-       "success": 32
-      },
-      "error": 1.8197193898203026e-11
+      "error": 1.8197193898203026e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 153.51275,
+      "mode": null,
+      "us": 157.1767421875,
       "lanes": {
        "success": 32
       },
-      "error": 1.8197193898203026e-11
+      "error": 1.8197193898203026e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 47122.9788125,
+      "mode": "IBP",
+      "us": 47377.6421875,
       "lanes": {
        "success": 32
       },
-      "error": 3.7373873467236054e-11
+      "error": 3.7373873467236054e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 1064.76721875,
+      "mode": "mode1-ten6-perm1",
+      "us": 1073.04565625,
       "lanes": {
        "success": 32
       },
-      "error": 4.267443941902613e-11
+      "error": 4.267443941902613e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 1722.6543125,
+      "mode": null,
+      "us": 1734.8043125,
       "lanes": {
        "success": 32
       },
-      "error": 2.3316645311547095e-11
+      "error": 2.3316645311547095e-11,
+      "accepted": true,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.003299245118418945,
-       "ci99": [
-        0.0031598918419886686,
-        0.0035079884253300182
-       ],
-       "pairs": 7
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.003240345663118706,
+        "ci99": [
+         0.0032092047285334248,
+         0.0034845049657783885
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.14528951771563486,
-       "ci99": [
-        0.13438548961714492,
-        0.1545437337521338
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.1439290593895184,
+        "ci99": [
+         0.13979056856548008,
+         0.15411046429982223
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.08955405125722672,
-       "ci99": [
-        0.08700689677843337,
-        0.09006195469109336
-       ],
-       "pairs": 7
+      "ninjars": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.09033274960793418,
+        "ci99": [
+         0.0892621238683876,
+         0.09794219440900878
+        ],
+        "pairs": 7
+       }
       }
      }
     }
@@ -1953,155 +2496,159 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 429.6269069767442,
+      "mode": null,
+      "us": 433.0035217391304,
       "lanes": {
        "success": 1
       },
-      "error": 8.556037236765987e-12
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 428.1856363636364,
-      "lanes": {
-       "success": 1
-      },
-      "error": 8.556037236765987e-12
+      "error": 8.556037236765987e-12,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 427.77089130434786,
+      "mode": null,
+      "us": 431.356,
       "lanes": {
        "success": 1
       },
-      "error": 8.556037236765987e-12
+      "error": 8.556037236765987e-12,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 202303.769,
+      "mode": "IBP",
+      "us": 205390.283,
       "lanes": {
        "success": 1
       },
-      "error": 1.7730511804273565e-11
+      "error": 1.7730511804273565e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 1952.0053636363634,
+      "mode": "mode1-ten6-perm0",
+      "us": 1992.918181818182,
       "lanes": {
        "unstable": 1
       },
-      "error": null
+      "error": null,
+      "accepted": false,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 1338.57425,
+      "mode": null,
+      "us": 1353.1624375,
       "lanes": {
        "unknown": 1
       },
-      "error": null
+      "error": null,
+      "accepted": false,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.0021251399116504863,
-       "ci99": [
-        0.0021016194772138907,
-        0.0021549749386785655
-       ],
-       "pairs": 11
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.0021131958043018235,
+        "ci99": [
+         0.0021009149698405553,
+         0.0021570253790131463
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.22007739569693976,
-       "ci99": [
-        0.21817749374057735,
-        0.22297548021886388
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "withheld",
+       "note": "COLLIER: 1 of 1 lane unstable"
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.31866828588197077,
-       "ci99": [
-        0.31188495771935104,
-        0.3293191490929317
-       ],
-       "pairs": 11
+      "ninjars": {
+       "kind": "withheld",
+       "note": "NinjaRS: 1 of 1 lane failed (fast and generic engines)"
       }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 419.073453125,
+      "mode": null,
+      "us": 413.936859375,
       "lanes": {
        "success": 32
       },
-      "error": 8.556037236765987e-12
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 416.703921875,
-      "lanes": {
-       "success": 32
-      },
-      "error": 8.556037236765987e-12
+      "error": 8.556037236765987e-12,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 418.53921875,
+      "mode": null,
+      "us": 414.044984375,
       "lanes": {
        "success": 32
       },
-      "error": 8.556037236765987e-12
+      "error": 8.556037236765987e-12,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 205858.3679375,
+      "mode": "IBP",
+      "us": 207644.72840624998,
       "lanes": {
        "success": 32
       },
-      "error": 1.7730511804273565e-11
+      "error": 1.7730511804273565e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 1522.024125,
+      "mode": "mode1-ten6-perm0",
+      "us": 1545.09978125,
       "lanes": {
-       "success": 31,
-       "unstable": 1
+       "unstable": 1,
+       "success": 31
       },
-      "error": null
+      "error": null,
+      "accepted": false,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 1363.6271875,
+      "mode": null,
+      "us": 1363.60528125,
       "lanes": {
        "unknown": 32
       },
-      "error": null
+      "error": null,
+      "accepted": false,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.002035982378145165,
-       "ci99": [
-        0.0020062920382421133,
-        0.002062400154803049
-       ],
-       "pairs": 7
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.001991871948829437,
+        "ci99": [
+         0.0019756635015260007,
+         0.0020130236544325325
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.2766922099542936,
-       "ci99": [
-        0.27273652810638427,
-        0.2786706345177946
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "withheld",
+       "note": "COLLIER: 1 of 32 lanes unstable"
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.3070372908056878,
-       "ci99": [
-        0.2987203559769615,
-        0.3180480415954613
-       ],
-       "pairs": 7
+      "ninjars": {
+       "kind": "withheld",
+       "note": "NinjaRS: 32 of 32 lanes failed (fast and generic engines)"
       }
      }
     }
@@ -2125,147 +2672,142 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 2050.9242,
+      "mode": null,
+      "us": 2068.1446,
       "lanes": {
        "success": 1
       },
-      "error": 2.0068292208842384e-11
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 2044.3701,
-      "lanes": {
-       "success": 1
-      },
-      "error": 2.0068292208842384e-11
+      "error": 2.0068292208842384e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 2035.7151000000001,
+      "mode": null,
+      "us": 2083.9063333333334,
       "lanes": {
        "success": 1
       },
-      "error": 2.0068292208842384e-11
+      "error": 2.0068292208842384e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 3711317.519,
+      "mode": "IBP",
+      "us": 3765323.158,
       "lanes": {
        "success": 1
       },
-      "error": 2.8786265930534525e-06
+      "error": 2.8786265930534525e-06,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
      "collier": {
       "status": "measured",
-      "us": 5079.346,
+      "mode": "mode1-ten6-perm0",
+      "us": 5124.14875,
       "lanes": {
        "unstable": 1
       },
-      "error": null
+      "error": null,
+      "accepted": false,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 3438.027875,
+      "mode": null,
+      "us": 3505.86575,
       "lanes": {
        "unknown": 1
       },
-      "error": null
+      "error": null,
+      "accepted": false,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.0005512395656444693,
-       "ci99": [
-        0.0005376777023861024,
-        0.000555885393647452
-       ],
-       "pairs": 11
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.0005479934868331215,
+        "ci99": [
+         0.0005412763562957033,
+         0.0005597501684285204
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": {
-       "median": 0.40168413029548794,
-       "ci99": [
-        0.39901542840477144,
-        0.411250888036374
-       ],
-       "pairs": 11
+      "collier": {
+       "kind": "withheld",
+       "note": "COLLIER: 1 of 1 lane unstable"
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 0.5916387167163384,
-       "ci99": [
-        0.5894856711620933,
-        0.597408002983091
-       ],
-       "pairs": 11
+      "ninjars": {
+       "kind": "withheld",
+       "note": "NinjaRS: 1 of 1 lane failed (fast and generic engines)"
       }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 4244.41025,
+      "mode": null,
+      "us": 4189.70165625,
       "lanes": {
        "success": 32
       },
-      "error": 2.0068292208842384e-11
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 4105.73996875,
-      "lanes": {
-       "success": 20,
-       "best_effort": 12
-      },
-      "error": 2.0068292208842384e-11
+      "error": 2.0068292208842384e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 4271.4935,
+      "mode": null,
+      "us": 4179.025375,
       "lanes": {
        "success": 32
       },
-      "error": 2.0068292208842384e-11
+      "error": 2.0068292208842384e-11,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi": {
-      "status": "skipped (too slow at this batch)",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "iregi_mode": null,
+     "iregi": null,
      "collier": {
       "status": "measured",
-      "us": 4794.6405625,
+      "mode": "mode1-ten6-perm0",
+      "us": 4761.013375,
       "lanes": {
-       "success": 31,
-       "unstable": 1
+       "unstable": 1,
+       "success": 31
       },
-      "error": null
+      "error": null,
+      "accepted": false,
+      "best_effort_lanes": 0
      },
      "ninjars": {
       "status": "measured",
-      "us": 3438.93734375,
+      "mode": null,
+      "us": 3452.15265625,
       "lanes": {
        "unknown": 32
       },
-      "error": null
+      "error": null,
+      "accepted": false,
+      "best_effort_lanes": 0,
+      "ninjars_engine": "generic"
      },
-     "ratios": {
-      "tirust_over_iregi": null,
-      "tirust_over_collier": {
-       "median": 0.8863787547473743,
-       "ci99": [
-        0.8771029466250524,
-        0.8952550944776577
-       ],
-       "pairs": 7
+     "vs": {
+      "iregi": {
+       "kind": "absent",
+       "note": "IREGI not run at this batch (too slow)"
       },
-      "tirust_contracted_over_ninjars": {
-       "median": 1.2393485732987688,
-       "ci99": [
-        1.2015591771792185,
-        1.2949066233162245
-       ],
-       "pairs": 7
+      "collier": {
+       "kind": "withheld",
+       "note": "COLLIER: 1 of 32 lanes unstable"
+      },
+      "ninjars": {
+       "kind": "withheld",
+       "note": "NinjaRS: 32 of 32 lanes failed (fast and generic engines)"
       }
      }
     }
@@ -2283,119 +2825,117 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 3.505871546961326,
+      "mode": null,
+      "us": 3.6287958904109585,
       "lanes": {
        "success": 1
       },
-      "error": 4.499564438479887e-16
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 3.4498748538011696,
-      "lanes": {
-       "success": 1
-      },
-      "error": 4.499564438479887e-16
+      "error": 4.499564438479887e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 3.7670745526838965,
+      "mode": null,
+      "us": 3.899939153439153,
       "lanes": {
        "success": 1
       },
-      "error": 4.499564438479887e-16
+      "error": 4.499564438479887e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 34.60560229445507,
+      "mode": "IBP",
+      "us": 34.65124165029469,
       "lanes": {
        "success": 1
       },
-      "error": 8.999128876959774e-17
+      "error": 8.999128876959774e-17,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.10126079127811341,
-       "ci99": [
-        0.10054336123952493,
-        0.10453997596824106
-       ],
-       "pairs": 11
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.10505337212997903,
+        "ci99": [
+         0.10275399356905435,
+         0.1056906695626934
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 3.135276417525773,
+      "mode": null,
+      "us": 3.0430058787128713,
       "lanes": {
        "success": 32
       },
-      "error": 4.499564438479887e-16
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 3.1951263020833336,
-      "lanes": {
-       "success": 32
-      },
-      "error": 4.499564438479887e-16
+      "error": 4.499564438479887e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 3.468292248603352,
+      "mode": null,
+      "us": 3.3570239864864866,
       "lanes": {
        "success": 32
       },
-      "error": 4.499564438479887e-16
+      "error": 4.499564438479887e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 35.03426909722222,
+      "mode": "IBP",
+      "us": 34.650194444444445,
       "lanes": {
        "success": 32
       },
-      "error": 8.999128876959774e-17
+      "error": 8.999128876959774e-17,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.0898529078715908,
-       "ci99": [
-        0.0863845461473195,
-        0.09030839509807662
-       ],
-       "pairs": 7
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.0878241329173718,
+        "ci99": [
+         0.08758567562534418,
+         0.08917345786429276
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     }
    },
@@ -2413,119 +2953,117 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 2.05836235050598,
+      "mode": null,
+      "us": 2.1311369426751594,
       "lanes": {
        "success": 1
       },
-      "error": 2.5965997206221066e-16
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 2.071889328984157,
-      "lanes": {
-       "success": 1
-      },
-      "error": 2.5965997206221066e-16
+      "error": 2.5965997206221066e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 2.103356427921487,
+      "mode": null,
+      "us": 2.196734911242604,
       "lanes": {
        "success": 1
       },
-      "error": 2.5965997206221066e-16
+      "error": 2.5965997206221066e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 27.4438009478673,
+      "mode": "IBP",
+      "us": 27.245835384615383,
       "lanes": {
        "success": 1
       },
-      "error": 1.2982998603110533e-16
+      "error": 1.2982998603110533e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.07539358654896146,
-       "ci99": [
-        0.07466852072039701,
-        0.07632406285291905
-       ],
-       "pairs": 11
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.07869482528572534,
+        "ci99": [
+         0.07807778319121306,
+         0.07973304415313733
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 1.8199599038461538,
+      "mode": null,
+      "us": 1.932636995967742,
       "lanes": {
        "success": 32
       },
-      "error": 2.5965997206221066e-16
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 1.845266447368421,
-      "lanes": {
-       "success": 32
-      },
-      "error": 2.5965997206221066e-16
+      "error": 2.5965997206221066e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 1.8579537197231835,
+      "mode": null,
+      "us": 1.9142222003154574,
       "lanes": {
        "success": 32
       },
-      "error": 2.5965997206221066e-16
+      "error": 2.5965997206221066e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 31.94490625,
+      "mode": "IBP",
+      "us": 33.36671710526316,
       "lanes": {
        "success": 32
       },
-      "error": 1.2982998603110533e-16
+      "error": 1.2982998603110533e-16,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.05695238918535064,
-       "ci99": [
-        0.05668602539599096,
-        0.05729248847230294
-       ],
-       "pairs": 7
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.057981037030505965,
+        "ci99": [
+         0.05743741727884377,
+         0.060682619763365295
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     }
    },
@@ -2544,119 +3082,117 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 9.258385598141697,
+      "mode": null,
+      "us": 9.120126484560569,
       "lanes": {
        "success": 1
       },
-      "error": 5.712884164262732e-15
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 9.042426229508196,
-      "lanes": {
-       "success": 1
-      },
-      "error": 5.712884164262732e-15
+      "error": 5.712884164262732e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 9.149348696179503,
+      "mode": null,
+      "us": 9.141065483476131,
       "lanes": {
        "success": 1
       },
-      "error": 5.712884164262732e-15
+      "error": 5.712884164262732e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 539.5143055555556,
+      "mode": "IBP",
+      "us": 541.459,
       "lanes": {
        "success": 1
       },
-      "error": 5.3911048401074755e-15
+      "error": 5.3911048401074755e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.01716617944858163,
-       "ci99": [
-        0.01713671932565428,
-        0.017327479798957133
-       ],
-       "pairs": 11
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.016897968034014058,
+        "ci99": [
+         0.01672583591243139,
+         0.017074452474840792
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 8.730156723484848,
+      "mode": null,
+      "us": 8.744033420138889,
       "lanes": {
        "success": 32
       },
-      "error": 5.712884164262732e-15
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 8.666259134615384,
-      "lanes": {
-       "success": 32
-      },
-      "error": 5.712884164262732e-15
+      "error": 5.712884164262732e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 8.731588107638888,
+      "mode": null,
+      "us": 9.086055871212121,
       "lanes": {
        "success": 32
       },
-      "error": 5.712884164262732e-15
+      "error": 5.712884164262732e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 558.72278125,
+      "mode": "IBP",
+      "us": 560.97621875,
       "lanes": {
        "success": 32
       },
-      "error": 5.3911048401074755e-15
+      "error": 5.3911048401074755e-15,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.01563907313001606,
-       "ci99": [
-        0.015532029844791647,
-        0.015742410229583798
-       ],
-       "pairs": 7
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.01557233717168772,
+        "ci99": [
+         0.014066934174755658,
+         0.016045611112759154
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     }
    },
@@ -2676,119 +3212,117 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 38.71942558139535,
+      "mode": null,
+      "us": 38.67262836185819,
       "lanes": {
        "success": 1
       },
-      "error": 6.045924885905901e-14
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 38.33355606407323,
-      "lanes": {
-       "success": 1
-      },
-      "error": 6.045924885905901e-14
+      "error": 6.045924885905901e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 38.72390654205607,
+      "mode": null,
+      "us": 39.3559798488665,
       "lanes": {
        "success": 1
       },
-      "error": 6.045924885905901e-14
+      "error": 6.045924885905901e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 14952.236,
+      "mode": "IBP",
+      "us": 15352.0635,
       "lanes": {
        "success": 1
       },
-      "error": 7.78169701659662e-14
+      "error": 7.78169701659662e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.0025820967549589143,
-       "ci99": [
-        0.002562062025476642,
-        0.0025923816941212617
-       ],
-       "pairs": 11
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.002505634527466768,
+        "ci99": [
+         0.0024644900244395022,
+         0.0025303110108749294
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 38.52417647058824,
+      "mode": null,
+      "us": 37.79206801470588,
       "lanes": {
        "success": 32
       },
-      "error": 6.045924885905901e-14
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 37.69150735294117,
-      "lanes": {
-       "success": 32
-      },
-      "error": 6.045924885905901e-14
+      "error": 6.045924885905901e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 38.22270404411765,
+      "mode": null,
+      "us": 38.14903676470588,
       "lanes": {
        "success": 32
       },
-      "error": 6.045924885905901e-14
+      "error": 6.045924885905901e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 15137.93309375,
+      "mode": "IBP",
+      "us": 15415.3554375,
       "lanes": {
        "success": 32
       },
-      "error": 7.78169701659662e-14
+      "error": 7.78169701659662e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.0025477093585761167,
-       "ci99": [
-        0.0025416987176417184,
-        0.0025663290792784328
-       ],
-       "pairs": 7
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.002451446379723592,
+        "ci99": [
+         0.0024034909259547208,
+         0.002479042181601934
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     }
    },
@@ -2808,119 +3342,117 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 62.84496369636964,
+      "mode": null,
+      "us": 63.98821212121212,
       "lanes": {
        "success": 1
       },
-      "error": 8.069836470133687e-14
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 62.9068064516129,
-      "lanes": {
-       "success": 1
-      },
-      "error": 8.069836470133687e-14
+      "error": 8.069836470133687e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 63.93235636363636,
+      "mode": null,
+      "us": 65.08713666666667,
       "lanes": {
        "success": 1
       },
-      "error": 8.069836470133687e-14
+      "error": 8.069836470133687e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 18212.495,
+      "mode": "IBP",
+      "us": 19102.439,
       "lanes": {
        "success": 1
       },
-      "error": 9.918285168954533e-14
+      "error": 9.918285168954533e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.0034485936917675775,
-       "ci99": [
-        0.0034403759087844976,
-        0.003465003950374079
-       ],
-       "pairs": 11
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.0034475128332931227,
+        "ci99": [
+         0.0031726941825231045,
+         0.0034823246077875674
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 62.71036875,
+      "mode": null,
+      "us": 63.26429375,
       "lanes": {
        "success": 32
       },
-      "error": 8.069836470133687e-14
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 63.368403125,
-      "lanes": {
-       "success": 32
-      },
-      "error": 8.069836470133687e-14
+      "error": 8.069836470133687e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 62.77080625,
+      "mode": null,
+      "us": 63.050978125,
       "lanes": {
        "success": 32
       },
-      "error": 8.069836470133687e-14
+      "error": 8.069836470133687e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 18772.33265625,
+      "mode": "IBP",
+      "us": 18872.62440625,
       "lanes": {
        "success": 32
       },
-      "error": 9.918285168954533e-14
+      "error": 9.918285168954533e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.003326390852348872,
-       "ci99": [
-        0.0032791236296885002,
-        0.0033519193735966433
-       ],
-       "pairs": 7
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.003343279178996097,
+        "ci99": [
+         0.0033178651857108756,
+         0.003355811316700923
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     }
    },
@@ -2939,119 +3471,117 @@
     "batch1": {
      "tirust": {
       "status": "measured",
-      "us": 4.103367606529574,
+      "mode": null,
+      "us": 4.1027555075593956,
       "lanes": {
        "success": 1
       },
-      "error": 1.35224926183109e-14
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 4.11528617921458,
-      "lanes": {
-       "success": 1
-      },
-      "error": 1.35224926183109e-14
+      "error": 1.35224926183109e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 4.132570659803463,
+      "mode": null,
+      "us": 4.131808251848319,
       "lanes": {
        "success": 1
       },
-      "error": 1.35224926183109e-14
+      "error": 1.35224926183109e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 78.28841176470588,
+      "mode": "IBP",
+      "us": 78.19223305084745,
       "lanes": {
        "success": 1
       },
-      "error": 1.1338757339036354e-14
+      "error": 1.1338757339036354e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.052440742447672155,
-       "ci99": [
-        0.05158641942508216,
-        0.05269008098652325
-       ],
-       "pairs": 11
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.05246975537624214,
+        "ci99": [
+         0.05107274472698817,
+         0.052950827879128644
+        ],
+        "pairs": 11
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     },
     "batch32": {
      "tirust": {
       "status": "measured",
-      "us": 3.8808568869426754,
+      "mode": null,
+      "us": 3.866258961397059,
       "lanes": {
        "success": 32
       },
-      "error": 1.35224926183109e-14
-     },
-     "tirust_binary64": {
-      "status": "measured",
-      "us": 3.928976055194805,
-      "lanes": {
-       "success": 32
-      },
-      "error": 1.35224926183109e-14
+      "error": 1.35224926183109e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "tirust_contracted": {
       "status": "measured",
-      "us": 3.896592863475177,
+      "mode": null,
+      "us": 3.9103306451612903,
       "lanes": {
        "success": 32
       },
-      "error": 1.35224926183109e-14
+      "error": 1.35224926183109e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
      "iregi": {
       "status": "measured",
-      "us": 83.6562265625,
+      "mode": "IBP",
+      "us": 83.3362421875,
       "lanes": {
        "success": 32
       },
-      "error": 1.1338757339036354e-14
+      "error": 1.1338757339036354e-14,
+      "accepted": true,
+      "best_effort_lanes": 0
      },
-     "iregi_mode": "IBP",
-     "collier": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ninjars": {
-      "status": "not measured",
-      "us": null,
-      "lanes": null,
-      "error": null
-     },
-     "ratios": {
-      "tirust_over_iregi": {
-       "median": 0.04634547249838463,
-       "ci99": [
-        0.04583144435919251,
-        0.04656522412686304
-       ],
-       "pairs": 7
+     "collier": null,
+     "ninjars": null,
+     "vs": {
+      "iregi": {
+       "kind": "ratio",
+       "ratio": {
+        "median": 0.046422687462477526,
+        "ci99": [
+         0.04368431066168387,
+         0.05060915309642777
+        ],
+        "pairs": 7
+       }
       },
-      "tirust_over_collier": null,
-      "tirust_contracted_over_ninjars": null
+      "collier": {
+       "kind": "absent",
+       "note": "outside COLLIER's API (dotted or D≠4)"
+      },
+      "ninjars": {
+       "kind": "absent",
+       "note": "outside NinjaRS's API (rank > N+2, dotted or D≠4)"
+      }
      }
     }
    }
@@ -3065,62 +3595,61 @@
    "integrals": 57,
    "lanes": 32,
    "ms": {
-    "tirust-shared": 81.21199566666667,
-    "tirust-separate": 158.525934,
-    "collier-cache": 79.26736333333332,
-    "collier-nocache": 235.021979
+    "tirust-shared": 84.095732,
+    "tirust-separate": 160.481423,
+    "collier-cache": 75.20931733333333,
+    "collier-nocache": 210.152388
    },
-   "ratios": {
-    "tirust_shared_over_collier_cache": {
-     "median": 1.0245484806973801,
-     "ci99": [
-      0.9849370243567499,
-      1.0988928858066436
-     ],
-     "pairs": 7
-    },
-    "tirust_separate_over_collier_nocache": {
-     "median": 0.6768081763110334,
-     "ci99": [
-      0.645490169683412,
-      0.6920519608271838
-     ],
-     "pairs": 7
-    },
-    "tirust_shared_over_separate": {
-     "median": 0.5123096426938003,
-     "ci99": [
-      0.5083464606089125,
-      0.5385321463334809
-     ],
-     "pairs": 7
-    },
-    "collier_cache_over_nocache": {
-     "median": 0.3372763844071508,
-     "ci99": [
-      0.3259578695355256,
-      0.35249722536479994
-     ],
-     "pairs": 7
-    }
-   },
-   "tirust_lanes": {
+   "tirust": {
+    "qualified": true,
+    "why": [],
     "successful": 1824,
+    "expected": 1824,
     "best_effort": 0,
     "sharing_on_equals_off": true,
     "fingerprint": "00072b2bc3bf86bc"
    },
    "collier": {
-    "cache_vs_nocache_max_relative_sum_difference": 0.0,
-    "accuracy_flagged": {
-     "0": 101,
-     "1": 285
+    "cache": {
+     "qualified": true,
+     "why": [],
+     "nonfinite_sums": 0,
+     "error_flagged": 0,
+     "accuracy_flagged": 217
     },
-    "error_flagged": {
-     "0": 0,
-     "1": 0
+    "nocache": {
+     "qualified": true,
+     "why": [],
+     "nonfinite_sums": 0,
+     "error_flagged": 0,
+     "accuracy_flagged": 41
     },
-    "calls": 1824
+    "calls": 1824,
+    "cache_vs_nocache_max_relative_sum_difference": 6.612613758966005e-11
+   },
+   "vs": {
+    "collier_cache": {
+     "kind": "ratio",
+     "ratio": {
+      "median": 1.1053302019627298,
+      "ci99": [
+       1.0960452736539066,
+       1.313201555615607
+      ],
+      "pairs": 7
+     }
+    },
+    "collier_nocache": {
+     "kind": "ratio",
+     "ratio": {
+      "median": 0.770733804085876,
+      "ci99": [
+       0.7477866575568719,
+       0.805784960960756
+      ],
+      "pairs": 7
+     }
+    }
    }
   },
   {
@@ -3130,62 +3659,125 @@
    "integrals": 26,
    "lanes": 32,
    "ms": {
-    "tirust-shared": 13.645915666666665,
-    "tirust-separate": 17.072746416666668,
-    "collier-cache": 17.680708272727273,
-    "collier-nocache": 28.988309714285712
+    "tirust-shared": 13.8653795,
+    "tirust-separate": 17.36830258333333,
+    "collier-cache": 17.949120545454548,
+    "collier-nocache": 29.49767328571429
    },
-   "ratios": {
-    "tirust_shared_over_collier_cache": {
-     "median": 0.778350349874286,
-     "ci99": [
-      0.7598547886392025,
-      0.797394028079835
-     ],
-     "pairs": 7
-    },
-    "tirust_separate_over_collier_nocache": {
-     "median": 0.5872066059766134,
-     "ci99": [
-      0.5653362108667118,
-      0.5960253673672528
-     ],
-     "pairs": 7
-    },
-    "tirust_shared_over_separate": {
-     "median": 0.8025989644099206,
-     "ci99": [
-      0.7816190643682959,
-      0.8187495824532393
-     ],
-     "pairs": 7
-    },
-    "collier_cache_over_nocache": {
-     "median": 0.6061187910313974,
-     "ci99": [
-      0.5866665391077961,
-      0.610693865340024
-     ],
-     "pairs": 7
-    }
-   },
-   "tirust_lanes": {
+   "tirust": {
+    "qualified": true,
+    "why": [],
     "successful": 832,
+    "expected": 832,
     "best_effort": 0,
     "sharing_on_equals_off": true,
     "fingerprint": "2e7a57a2a74769b4"
    },
    "collier": {
-    "cache_vs_nocache_max_relative_sum_difference": 2.777103783421056e-16,
-    "accuracy_flagged": {
-     "0": 6,
-     "1": 13
+    "cache": {
+     "qualified": true,
+     "why": [],
+     "nonfinite_sums": 0,
+     "error_flagged": 0,
+     "accuracy_flagged": 13
     },
-    "error_flagged": {
-     "0": 0,
-     "1": 0
+    "nocache": {
+     "qualified": true,
+     "why": [],
+     "nonfinite_sums": 0,
+     "error_flagged": 0,
+     "accuracy_flagged": 5
     },
-    "calls": 832
+    "calls": 832,
+    "cache_vs_nocache_max_relative_sum_difference": 1.5545084424588182e-13
+   },
+   "vs": {
+    "collier_cache": {
+     "kind": "ratio",
+     "ratio": {
+      "median": 0.7758976979164253,
+      "ci99": [
+       0.7613597339494843,
+       0.7820400168454127
+      ],
+      "pairs": 7
+     }
+    },
+    "collier_nocache": {
+     "kind": "ratio",
+     "ratio": {
+      "median": 0.5907237307178858,
+      "ci99": [
+       0.5750194464183195,
+       0.6103700089355437
+      ],
+      "pairs": 7
+     }
+    }
+   }
+  },
+  {
+   "id": "heptagon-r7",
+   "label": "gg -> ggggg, top-loop heptagon, rank 7",
+   "n": 7,
+   "integrals": 120,
+   "lanes": 32,
+   "ms": {
+    "tirust-shared": 398.605016,
+    "tirust-separate": 1256.967333,
+    "collier-cache": 243.024425,
+    "collier-nocache": 1259.998295
+   },
+   "tirust": {
+    "qualified": true,
+    "why": [],
+    "successful": 3840,
+    "expected": 3840,
+    "best_effort": 0,
+    "sharing_on_equals_off": true,
+    "fingerprint": "b23a5b5dc0e25cb2"
+   },
+   "collier": {
+    "cache": {
+     "qualified": true,
+     "why": [],
+     "nonfinite_sums": 0,
+     "error_flagged": 0,
+     "accuracy_flagged": 1435
+    },
+    "nocache": {
+     "qualified": true,
+     "why": [],
+     "nonfinite_sums": 0,
+     "error_flagged": 0,
+     "accuracy_flagged": 192
+    },
+    "calls": 3840,
+    "cache_vs_nocache_max_relative_sum_difference": 1.2606618625712761e-09
+   },
+   "vs": {
+    "collier_cache": {
+     "kind": "ratio",
+     "ratio": {
+      "median": 1.6907151942365541,
+      "ci99": [
+       1.581104121609408,
+       1.8081826754656452
+      ],
+      "pairs": 7
+     }
+    },
+    "collier_nocache": {
+     "kind": "ratio",
+     "ratio": {
+      "median": 1.0115088836764232,
+      "ci99": [
+       0.9944350250092997,
+       1.0432477775559637
+      ],
+      "pairs": 7
+     }
+    }
    }
   }
  ],
@@ -3198,6 +3790,9 @@
    "points": 10000,
    "evaluated": 10000,
    "with_reference": 10000,
+   "reference_rules": {
+    "256-bit, confirmed by quadIBP": 10000
+   },
    "codes": [
     {
      "code": "tirust",
@@ -3300,6 +3895,9 @@
    "points": 10000,
    "evaluated": 10000,
    "with_reference": 10000,
+   "reference_rules": {
+    "256-bit, confirmed by quadIBP": 10000
+   },
    "codes": [
     {
      "code": "tirust",
@@ -3403,11 +4001,15 @@
    "points": 5000,
    "evaluated": 5000,
    "with_reference": 5000,
+   "reference_rules": {
+    "256-bit, confirmed by quadIBP": 4352,
+    "256-bit, confirmed by quadPV": 648
+   },
    "codes": [
     {
      "code": "tirust",
      "label": "TIRust (default: automatic precision rescue)",
-     "median": 3.3698092564592688e-15,
+     "median": 3.3698455927939782e-15,
      "p99": 1.2071831033290348e-11,
      "max": 5.024016955659451e-11,
      "above_1e-3": 0,
@@ -3421,9 +4023,9 @@
     {
      "code": "tirust-binary64",
      "label": "TIRust binary64 only (rescue disabled; refused lanes: best-effort array)",
-     "median": 3.2960800066765922e-15,
+     "median": 3.296019582985293e-15,
      "p99": 8.474773001742291e-12,
-     "max": 4.78213902403048e-11,
+     "max": 4.782139019641886e-11,
      "above_1e-3": 0,
      "no_array": 0,
      "flagged": 17,
@@ -3443,7 +4045,7 @@
     {
      "code": "iregi-ibp",
      "label": "IREGI IBP",
-     "median": 2.2682446537890933e-12,
+     "median": 2.26824489997643e-12,
      "p99": 4977.931281286258,
      "max": 4.218337744317411e+22,
      "above_1e-3": 268,
@@ -3465,7 +4067,7 @@
     {
      "code": "collier-coli",
      "label": "COLLIER COLI",
-     "median": 2.905190416685008e-15,
+     "median": 2.9052353947335085e-15,
      "p99": 9.764930801118492e-12,
      "max": 1.5409448010179133e-10,
      "above_1e-3": 0,
@@ -3487,9 +4089,9 @@
     {
      "code": "ninjars",
      "label": "NinjaRS (integrand reduction, binary64 fast engine)",
-     "median": 1.7403942833497092e-14,
-     "p99": 9.525472703325835e-11,
-     "max": 0.000152600827245853,
+     "median": 1.7408320863617042e-14,
+     "p99": 9.525472699618657e-11,
+     "max": 0.00015260082724585363,
      "above_1e-3": 0,
      "no_array": null,
      "flagged": null,
@@ -3506,11 +4108,15 @@
    "points": 2000,
    "evaluated": 2000,
    "with_reference": 2000,
+   "reference_rules": {
+    "256-bit, confirmed by COLLIER COLI and DD": 6,
+    "256-bit, confirmed by quadPV": 1994
+   },
    "codes": [
     {
      "code": "tirust",
      "label": "TIRust (default: automatic precision rescue)",
-     "median": 5.91307638645655e-14,
+     "median": 5.91307666114943e-14,
      "p99": 2.2431485824355388e-11,
      "max": 5.01698237228615e-11,
      "above_1e-3": 0,
@@ -3524,18 +4130,18 @@
     {
      "code": "tirust-binary64",
      "label": "TIRust binary64 only (rescue disabled; refused lanes: best-effort array)",
-     "median": 2.6385430250474512e-14,
-     "p99": 9.730317436445662e-12,
-     "max": 3.12207943957907e-10,
+     "median": 2.6385432678843212e-14,
+     "p99": 9.343276456604701e-12,
+     "max": 3.1220794400897853e-10,
      "above_1e-3": 0,
      "no_array": 0,
-     "flagged": 57,
+     "flagged": 59,
      "rescued_by_bits": null
     },
     {
      "code": "tirust-binary64-r20",
      "label": "TIRust binary64 only, accuracy request 2^-20 (refused lanes: best-effort array)",
-     "median": 2.8289123574693183e-14,
+     "median": 2.828912052464023e-14,
      "p99": 1.0023289749505896e-10,
      "max": 3.1022522035749923e-09,
      "above_1e-3": 0,
@@ -3557,8 +4163,8 @@
     {
      "code": "iregi-pv",
      "label": "IREGI PV",
-     "median": 9.877051456168233e-13,
-     "p99": 2.6801290776500583e-06,
+     "median": 9.8770453559837e-13,
+     "p99": 2.68012907765057e-06,
      "max": 2795.92106867903,
      "above_1e-3": 6,
      "no_array": 0,
@@ -3579,9 +4185,9 @@
     {
      "code": "collier-dd",
      "label": "COLLIER DD",
-     "median": 2.6202768592496543e-14,
-     "p99": 1.9839029428195868e-11,
-     "max": 3.38994009969552e-10,
+     "median": 2.6202770437711995e-14,
+     "p99": 1.9839029418209497e-11,
+     "max": 3.3899400960979353e-10,
      "above_1e-3": 0,
      "no_array": 0,
      "flagged": 985,
@@ -3590,9 +4196,9 @@
     {
      "code": "ninjars",
      "label": "NinjaRS (integrand reduction, binary64 fast engine)",
-     "median": 1.2692250995562148e-13,
-     "p99": 3.447785754782738e-06,
-     "max": 6448.867909106206,
+     "median": 1.2692304229987814e-13,
+     "p99": 3.4477857547761787e-06,
+     "max": 6448.867909106325,
      "above_1e-3": 7,
      "no_array": null,
      "flagged": null,
@@ -3609,19 +4215,22 @@
    "points": 500,
    "evaluated": 500,
    "with_reference": 495,
+   "reference_rules": {
+    "256-bit, confirmed by COLLIER COLI and DD": 495
+   },
    "codes": [
     {
      "code": "tirust",
      "label": "TIRust (default: automatic precision rescue)",
-     "median": 1.3777563248749413e-13,
+     "median": 1.3571965103521242e-13,
      "p99": 1.8766289564534722e-11,
      "max": 3.4002782568809956e-11,
      "above_1e-3": 0,
      "no_array": 0,
-     "flagged": 32,
+     "flagged": 33,
      "rescued_by_bits": {
       "106": 16,
-      "256": 16
+      "256": 17
      }
     },
     {
@@ -3632,7 +4241,7 @@
      "max": 4.267136455435186e-10,
      "above_1e-3": 0,
      "no_array": 0,
-     "flagged": 27,
+     "flagged": 28,
      "rescued_by_bits": null
     },
     {
@@ -3693,9 +4302,9 @@
     {
      "code": "ninjars",
      "label": "NinjaRS (integrand reduction, binary64 fast engine)",
-     "median": 4.857098237383277e-13,
-     "p99": 0.0002962932680594,
-     "max": 2.5846951031656995,
+     "median": 4.857098166079476e-13,
+     "p99": 0.00029629326805960055,
+     "max": 2.584695103165695,
      "above_1e-3": 3,
      "no_array": null,
      "flagged": null,
@@ -3705,104 +4314,50 @@
    ]
   }
  ],
- "implementation_milestones": [
-  {
-    "date": "2026-11-12",
-    "topic": "Scoped Symbolica OEM library activation",
-    "implementation": "Private core registration and operation-scoped guards; downstream scalar-master calls inherit the active scope.",
-    "documentation": "docs/symbolica-oem.md",
-    "validation_status": "Passed separate merged-main preflight, full core/master and full default-members suites with Rust 1.97.1; all 466 tracked files and HEAD remained unchanged during validation.",
-    "verification_commands": [
-      "cargo +1.97.1 test -p iregi-rust --test direct_engine --test rotation_test_option --test amplitude_fingerprints --test oem_library --test concurrent_workspaces -- --test-threads=1",
-      "cargo +1.97.1 test -p iregi-rust -p iregi-masters -- --test-threads=1",
-      "cargo +1.97.1 test -- --test-threads=1",
-      "bash scripts/build-benchmark-report.sh --check"
+ "staleness": {
+  "main_ref": "origin/main",
+  "main_head": "a57368524325487a542151806df718a3442e27ce",
+  "main_date": "2026-12-01",
+  "heads": [
+   {
+    "head": "df8eaa240c616c95dafd4a9bc9ad72c27a47437c",
+    "head_date": "2026-11-09",
+    "commits_since": 145,
+    "source_files_changed": 49,
+    "source_lines_added": 6014,
+    "source_lines_removed": 425,
+    "pins_before": [
+     {
+      "repository": "ValentinHirschi/symbolica",
+      "rev": "dfe6bd97b974b1028dc63071ea165136cd2b0ef5"
+     },
+     {
+      "repository": "alphal00p/gammaloop",
+      "rev": "9102f885722e856e30227ed46e685e5c465905f7"
+     },
+     {
+      "repository": "alphal00p/oneloopmaster",
+      "rev": "bd703d09a78f7849a6b86a07096e6f222fc01193"
+     }
     ],
-    "measurement_scope": {
-      "existing_capture_fields_unchanged": true,
-      "existing_build_records_and_hashes_unchanged": true,
-      "existing_measurement_fields_unchanged": true,
-      "new_performance_campaign": "not run",
-      "new_full_amplitude_campaign": "not run",
-      "historical_results_qualify_signed_revision": false
-    },
-    "validation_results": {
-      "preflight": {
-        "passed": 37,
-        "failed": 0,
-        "ignored": 0,
-        "terminal_sha256": "33647147b57c07269735a51c95c59d26b8160a7b7f333f44c54773a6c70a5838",
-        "log_sha256": "3554553274056fc7a2e4fd073c3cc1c1e593520387bf0f19dd8a1efe6e102895",
-        "complete_targets": [
-          "direct_engine",
-          "rotation_test_option",
-          "amplitude_fingerprints",
-          "oem_library",
-          "concurrent_workspaces"
-        ]
-      },
-      "core_and_masters": {
-        "passed": 662,
-        "failed": 0,
-        "ignored": 31,
-        "terminal_sha256": "8ec149e1e06e9a15b60b870fc88f69003d42ee0e5099422c311bdd34b23f588b",
-        "log_sha256": "4fab288e04eca85025b2ba9b8bbc43277bf49666df7bd36e5637b0b7c180c9f1"
-      },
-      "default_members": {
-        "passed": 708,
-        "failed": 0,
-        "ignored": 31,
-        "terminal_sha256": "4cff96f47ecfa1a2fbffede1ea09c6ab72ca9b28e6d6faac24ec1161b2b36165",
-        "log_sha256": "3acf8d473c0b0abf5e5283ea07c04ed609534b1d4f352ceed2135c27821289d8"
-      },
-      "core_examples": {
-        "compiled_targets": 45,
-        "method": "Both cargo test builds compiled all core examples; no redundant separate check command."
-      },
-      "personal_symbolica_license_present": false,
-      "source_binding": {
-        "validated_revision": "54263c08a1400612eebbd3a0018bf38e26fca9c5",
-        "tracked_files": 466,
-        "tracked_hashes_unchanged": true,
-        "source_snapshot_sha256": "7aa099cd30ee511c7010860ffff6dd0e7925f32b0775c8153e74580401325229"
-      },
-      "execution_scope": "Functional validation only. Separate private adaptive-bridge functional checks were authorized during the default suite; no performance timing capture overlapped."
-    },
-    "validated_revision": "54263c08a1400612eebbd3a0018bf38e26fca9c5",
-    "upstream_integration": {
-      "upstream_parent": "bc94b496e94d7b7686fc28adbfe9b42a68200d02",
-      "validation_status": "Passed separate merged-main validation: preflight 37, full core/master 662 and full default-members 708 tests passed; zero failures and 31 existing ignored cases in each full suite.",
-      "validated_revision": "54263c08a1400612eebbd3a0018bf38e26fca9c5"
-    },
-    "signed_predecessor_qualification": {
-      "validated_revision": "10ce34ed8ad5b6f5f989a0e220eb3a244a71d1a1",
-      "validation_results": {
-        "core_and_masters": {
-          "passed": 661,
-          "failed": 0,
-          "ignored": 31
-        },
-        "default_members": {
-          "passed": 707,
-          "failed": 0,
-          "ignored": 31
-        },
-        "core_examples": {
-          "compiled_targets": 45,
-          "method": "Both cargo test builds compiled all core examples; no redundant separate check command."
-        },
-        "personal_symbolica_license_present": false,
-        "setup_correction": "An initial standalone masters run aborted because the explicit test lock directory had mode 0755. The SDK diagnostic confirmed the permissions error; mode 0700 restored normal checks and both complete suites passed. Production code and licensing enforcement were unchanged."
-      },
-      "validation_status": "Passed with Rust 1.97.1; source and dependency revisions remained frozen during validation.",
-      "verification_commands": [
-        "cargo +1.97.1 test -p iregi-rust --test oem_library -- --test-threads=1",
-        "cargo +1.97.1 test -p iregi-rust --test concurrent_workspaces independent_warmed_numeric_workspaces_match_sequential_results -- --test-threads=1 --exact",
-        "cargo +1.97.1 test -p iregi-rust -p iregi-masters -- --test-threads=1",
-        "cargo +1.97.1 test -- --test-threads=1",
-        "bash scripts/build-benchmark-report.sh --check"
-      ]
-    }
-  }
-]
+    "pins_now": [
+     {
+      "repository": "ValentinHirschi/gammaloop",
+      "rev": "6ef9ab3a426844c89cd2c15962ce4a274bb2e43c"
+     },
+     {
+      "repository": "alphal00p/oneloopmaster",
+      "rev": "cb60f3dd425710ff10729fe6f68c21620b7cbf55"
+     },
+     {
+      "repository": "symbolica-dev/symbolica",
+      "rev": "d0424f9e414d3007889f8a98b404a1b1a91b37a7"
+     }
+    ]
+   }
+  ]
+ },
+ "reproduce": {
+  "summary": "python3 scripts/build-benchmark-summary.py --timing tirust-bench-20261109b/records/summary-039.json --timing-build tirust-bench-20261109b/records/build-039.json --amplitude tirust-bench-20261109b/records/amplitude-summary-030.json --amplitude-build tirust-bench-20261109b/records/amplitude-build-029.json --stability tirust-bench-20261109b/records/stability-summary-045.json --stability-build tirust-bench-20261109b/records/stability-build-045.json --release-url https://github.com/huashengshao/TIRust/releases/tag/tirust-bench-20261109b --madloop-report-url https://github.com/huashengshao/TIRust/releases/tag/madloop-tirust-benchmarks-v2 --main a57368524325487a542151806df718a3442e27ce"
+ }
 }
