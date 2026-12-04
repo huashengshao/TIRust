@@ -1542,7 +1542,25 @@ where
             .map(cnorm2)
             .fold(self.prototype.zero(), |a, b| if b > a { b } else { a })
             .sqrt();
-        let floor = largest * &self.input_rounding;
+        let floor = largest.clone() * &self.input_rounding;
+        // A component that cancels to a small nonzero value carries that
+        // rounding too, not its own: it is the momenta's rounding plus
+        // whatever survives. Where the members' components cancel below 2^-33
+        // of their largest one (in the weighted size, against
+        // sum_i |c_i| largest), the relation is held there to that largest
+        // component's rounding, as `points_affinely_dependent`'s pivots are.
+        // Two B_c of a 2 -> 2 process: the transverse components of a quark
+        // and an antiquark of different bound states cancel to 1e-13 of
+        // shifts of 350, and the relation of the four massless lines between
+        // them holds to 1e-14 there in binary64 and to 2e-33 in binary128
+        // (MadLoop's quadruple-precision momenta keep that 1e-13). A
+        // component of its own size (a point moved by 1e-14 off a line along
+        // a component of 0.5) keeps its own rounding.
+        let mut weights = cnorm2(&sum).sqrt();
+        for value in &v {
+            weights += &cnorm2(value).sqrt();
+        }
+        let absolute = weights * &largest;
         let component = |member: usize, a: usize| {
             let value = &self.shifts[member][a];
             if cnorm2(value).sqrt() <= floor { self.zero.clone() } else { value.clone() }
@@ -1571,7 +1589,8 @@ where
             }
             let resolution = size.clone() * &unit;
             resolution_norm += resolution.clone() * &resolution;
-            let tolerance = size * &self.input_rounding;
+            let cancelled = size.clone() <= absolute.clone() * &self.binary_tolerance(33);
+            let tolerance = (if cancelled { absolute.clone() } else { size }) * &self.input_rounding;
             dependent &= residual <= tolerance || cnorm2(&rounded).sqrt() <= tolerance;
         }
         let nprop = self.plan.settings.propagators;
@@ -1659,7 +1678,18 @@ where
                     unit / floor
                 ));
             }
-            if identity_bound.clone() * &self.stability_threshold > unit {
+            // An identity that holds to the inputs' rounding moves the result
+            // no more than that rounding of the inputs does, so it is held to
+            // the threshold only above it, as shifts that are not dependent
+            // are (`identity_error`). A threshold that demands more than the
+            // inputs carry (MadLoop's quadruple-precision gate, 2^-120 of the
+            // result from binary128 inputs) would otherwise refuse every
+            // relation that is not exact in binary128: the B_c momenta
+            // (m_c / M) P of two bound states of unequal constituents hold
+            // theirs to 2^-113.
+            if identity_bound > self.input_rounding.clone() * &self.prototype.from_usize(16)
+                && identity_bound.clone() * &self.stability_threshold > unit
+            {
                 return Err(format!(
                     "the denominator identity of {members:?} holds only to {identity_bound:e} (2 |r| |p|, with the residual's rounding): estimate {:e}, below the threshold {:e}",
                     unit / &identity_bound,
@@ -4919,6 +4949,33 @@ where
         gap <= (scale * &self.prototype.from_usize(2) + &self.invariant_size(a, b)) * &self.input_rounding
     }
 
+    /// The masses `(m_a, m_b)` of a threshold bubble of unequal masses:
+    /// real positive squared masses that differ beyond the inputs' rounding
+    /// (equal ones are [`Self::threshold_pair`]'s), with
+    /// `d_ab = (m_a + m_b)^2` to the inputs' rounding (two bound states of
+    /// unequal constituents, such as a B_c pair, put each heavy-quark pair
+    /// there). The tolerance is [`Self::threshold_pair`]'s: the rounding of
+    /// `d_ab`'s inputs and of both squared masses, which moves
+    /// `(m_a + m_b)^2 = m_a^2 + m_b^2 + 2 m_a m_b` by at most twice their sum.
+    fn unequal_threshold_pair(&self, a: usize, b: usize) -> Option<(T, T)> {
+        let n = self.plan.settings.propagators;
+        let (ma, mb) = (&self.masses[a], &self.masses[b]);
+        let zero = self.prototype.zero();
+        if !ma.im.is_zero() || !mb.im.is_zero() || !(ma.re > zero) || !(mb.re > zero) {
+            return None;
+        }
+        let scale = cnorm2(ma).sqrt() + &cnorm2(mb).sqrt();
+        if cnorm2(&csub(ma, mb)).sqrt() <= scale.clone() * &self.input_rounding {
+            return None;
+        }
+        let (ra, rb) = (ma.re.clone().sqrt(), mb.re.clone().sqrt());
+        let sum = ra.clone() + &rb;
+        let threshold = C::new(sum.clone() * &sum, zero);
+        let gap = cnorm2(&csub(&self.distances[a * n + b], &threshold)).sqrt();
+        let tolerance = (scale * &self.prototype.from_usize(2) + &self.invariant_size(a, b)) * &self.input_rounding;
+        (gap <= tolerance).then_some((ra, rb))
+    }
+
     /// A collinear pair of a triangle `active`: two massless members `a`, `b`
     /// whose invariant vanishes to the inputs' rounding, with the third line
     /// `c`, as `(a, b, c)`. (A soft line, which a massless triangle with two
@@ -5141,6 +5198,72 @@ where
                     value = -value;
                 }
                 let m2 = self.masses[a].re.clone();
+                for _ in 0..nu - 2 {
+                    value = value / &m2;
+                }
+                Some([self.zero.clone(), self.zero.clone(), self.zero.clone(), real(value)])
+            }
+            // A threshold bubble of unequal masses, p^2 = (m_a + m_b)^2 =: M^2
+            // to the inputs' rounding, total power nu >= 3. With x the
+            // Feynman parameter of line a, Delta = x m_a^2 + (1 - x) m_b^2 -
+            // x (1 - x) p^2 = M^2 (x - x_0)^2, x_0 = m_b / M, and
+            // J = (-1)^nu Gamma(nu - 2 + eps) / (Gamma(nu_a) Gamma(nu_b))
+            // int_0^1 x^(nu_a - 1) (1 - x)^(nu_b - 1) Delta^(2 - nu - eps) dx.
+            // With u = x - x_0 and P(u) = (x_0 + u)^(nu_a - 1) (y_0 - u)^(nu_b - 1)
+            // = sum_n c_n u^n, y_0 = 1 - x_0 = m_a / M, each power integrates
+            // to T_n = (y_0^k + (-1)^n x_0^k) / k, k = 5 - 2 nu + n - 2 eps.
+            // Where k vanishes at eps = 0 (n = 2 nu - 5, odd: nu = 3 only),
+            // T_n = (y_0^(-2 eps) - x_0^(-2 eps)) / (-2 eps) = ln(y_0 / x_0) =
+            // ln(m_a / m_b); the other terms are finite, so J is finite and
+            // its O(eps) factors drop at first order. At m_a = m_b this is the
+            // equal-mass form above (x_0 = 1/2, the odd terms cancel).
+            &[a, b] if power(a) + power(b) >= 3 && self.unequal_threshold_pair(a, b).is_some() => {
+                let (ra, rb) = self.unequal_threshold_pair(a, b)?;
+                let (nu_a, nu_b) = (power(a) as usize, power(b) as usize);
+                let nu = nu_a + nu_b;
+                let one = self.prototype.one();
+                let total = ra.clone() + &rb;
+                let x0 = rb / &total;
+                let y0 = ra / &total;
+                // P(u) as real coefficients, ascending.
+                let mut poly = vec![one.clone()];
+                for (count, constant, sign) in [(nu_a - 1, &x0, 1i64), (nu_b - 1, &y0, -1)] {
+                    for _ in 0..count {
+                        let mut next = vec![self.prototype.zero(); poly.len() + 1];
+                        for (i, c) in poly.iter().enumerate() {
+                            next[i] += &(c.clone() * constant);
+                            next[i + 1] += &(c.clone() * &self.prototype.from_i64(sign));
+                        }
+                        poly = next;
+                    }
+                }
+                let power_of = |base: &T, k: i64| {
+                    let mut value = one.clone();
+                    for _ in 0..k.unsigned_abs() {
+                        value = value * base;
+                    }
+                    if k < 0 { one.clone() / &value } else { value }
+                };
+                let mut sum = self.prototype.zero();
+                for (n, c) in poly.iter().enumerate() {
+                    let k = 5 - 2 * nu as i64 + n as i64;
+                    let term = if k == 0 {
+                        debug_assert!(n % 2 == 1);
+                        log(&real(y0.clone() / &x0)).re
+                    } else {
+                        let odd = power_of(&x0, k);
+                        let even = power_of(&y0, k);
+                        let numerator = if n % 2 == 0 { even + &odd } else { even - &odd };
+                        numerator / &self.prototype.from_i64(k)
+                    };
+                    sum += &(c.clone() * &term);
+                }
+                let factorial = |k: usize| (1..=k).fold(one.clone(), |f, i| f * &self.prototype.from_usize(i));
+                let mut value = sum * &factorial(nu - 3) / &(factorial(nu_a - 1) * &factorial(nu_b - 1));
+                if nu % 2 == 1 {
+                    value = -value;
+                }
+                let m2 = total.clone() * &total;
                 for _ in 0..nu - 2 {
                     value = value / &m2;
                 }
