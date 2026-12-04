@@ -381,6 +381,100 @@ fn coulomb_lanes_do_not_depend_on_their_batch() {
     }
 }
 
+/// `weight` times the facade's integral over the lines `keep` of `shifts`
+/// with `powers` (one per kept line), at `rank`, added to `total`.
+fn add_dotted(
+    total: &mut Vec<Complex<f64>>,
+    weight: f64,
+    (shifts, masses, mu): (&[[f64; 4]], &[f64], f64),
+    keep: &[usize],
+    powers: &[u16],
+    rank: u16,
+) {
+    let mut settings = ReductionSettings::new(keep.len(), rank);
+    settings.powers = powers.to_vec();
+    let lane = coulomb_lane(
+        &keep.iter().map(|&i| shifts[i]).collect::<Vec<_>>(),
+        &keep.iter().map(|&i| masses[i]).collect::<Vec<_>>(),
+        mu,
+    );
+    let (status, values) = facade_lane(settings, &lane);
+    assert_eq!(status, LaneStatus::Success, "lines {keep:?} with powers {powers:?}, rank {rank}");
+    if total.is_empty() {
+        total.resize(values.len(), Complex::new(0.0, 0.0));
+    }
+    for (t, z) in total.iter_mut().zip(&values) {
+        *t = Complex::new(t.re + weight * z.re, t.im + weight * z.im);
+    }
+}
+
+/// Coulomb triples of unequal masses (a heavy quark and antiquark of a B_c
+/// at v = 0: lines c, g, b with q_g = q_c + (m_c / M) (q_b - q_c) and
+/// (q_b - q_c)^2 = M^2, M = m_b + m_c), where m_c D_b + m_b D_c = M D_g:
+/// 1/(D_c D_g D_b) = [m_c / (D_c D_g^2) + m_b / (D_b D_g^2)] / M. A pentagon
+/// with one triple, and one with two that share the b line (lines c, g, b,
+/// g, c: the pentagons of g g > B_c+ B_c-), against these partial fractions
+/// through the facade (twice for the second: dotted boxes and triangles with
+/// both gluons doubled), with m_c = 1, m_b = 3 (exact in binary64). The
+/// partial fractions reach threshold bubbles of unequal masses with raised
+/// powers (main refuses both pentagons).
+#[test]
+fn unequal_mass_coulomb_triples_match_their_partial_fractions() {
+    let (mc, mb) = (1.0, 3.0);
+    let total_mass = mc + mb;
+    let (wc, wb) = (mc / total_mass, mb / total_mass);
+    // K1^2 = K2^2 = 16 = M^2.
+    let (k1, k2, q1, q4) = ([5.0, 0.0, 0.0, 3.0], [5.0, 0.0, 3.0, 0.0], [1.0, 2.0, -1.0, 0.5], [-2.0, 1.0, 3.0, -1.0]);
+    let mu = 3.0;
+    // One triple: lines 0 (generic), c, g, b, 4 (generic).
+    let single = [[0.0; 4], q1, plus(q1, k1, wc), plus(q1, k1, 1.0), q4];
+    let single_masses = [2.0, mc * mc, 0.0, mb * mb, 1.5];
+    // Two triples sharing b: c, g, b, g, c.
+    let b = plus(q1, k1, 1.0);
+    let double = [q1, plus(q1, k1, wc), b, plus(b, k2, wb), plus(b, k2, 1.0)];
+    let double_masses = [mc * mc, 0.0, mb * mb, 0.0, mc * mc];
+    for rank in 0u16..=3 {
+        let mut reference = Vec::new();
+        let inputs = (&single[..], &single_masses[..], mu);
+        add_dotted(&mut reference, wc, inputs, &[0, 1, 2, 4], &[1, 1, 2, 1], rank);
+        add_dotted(&mut reference, wb, inputs, &[0, 2, 3, 4], &[1, 2, 1, 1], rank);
+        let lane = coulomb_lane(&single, &single_masses, mu);
+        for (what, (status, values)) in [
+            ("direct", direct_lanes(5, rank, &[lane.clone()]).remove(0)),
+            ("facade", facade_lane(ReductionSettings::new(5, rank), &lane)),
+            ("256 bits", direct256(ReductionSettings::new(5, rank), &lane)),
+        ] {
+            assert_eq!(status, LaneStatus::Success, "one triple, {what}, rank {rank}");
+            let ea = relative_difference(&values, &reference);
+            assert!(ea <= 1e-12, "one triple, {what}, rank {rank}: E/A {ea:e}");
+        }
+        // Triple (0, 1, 2) first: c1 g1^2 g2 c2 (no b), and g1^2 b g2 c2,
+        // whose triple (2, 3, 4) gives g1^2 g2^2 c2 and g1^2 b g2^2.
+        let mut reference = Vec::new();
+        let inputs = (&double[..], &double_masses[..], mu);
+        add_dotted(&mut reference, wc, inputs, &[0, 1, 3, 4], &[1, 2, 1, 1], rank);
+        add_dotted(&mut reference, wb * wc, inputs, &[1, 3, 4], &[2, 2, 1], rank);
+        add_dotted(&mut reference, wb * wb, inputs, &[1, 2, 3], &[2, 1, 2], rank);
+        let lane = coulomb_lane(&double, &double_masses, mu);
+        for (what, (status, values)) in [
+            ("direct", direct_lanes(5, rank, &[lane.clone()]).remove(0)),
+            ("facade", facade_lane(ReductionSettings::new(5, rank), &lane)),
+            ("256 bits", direct256(ReductionSettings::new(5, rank), &lane)),
+        ] {
+            // The scalar pentagon may be refused (binary64: its doubled-gluon
+            // box keeps an ill-conditioned Cayley matrix), never wrong.
+            if rank == 0 && status != LaneStatus::Success {
+                continue;
+            }
+            assert_eq!(status, LaneStatus::Success, "two triples, {what}, rank {rank}");
+            let ea = relative_difference(&values, &reference);
+            // The PLAN tolerance: binary64 is 1.4e-11 off at rank 3, about the
+            // rounding of the binary64 reference sum itself.
+            assert!(ea <= 1e-10, "two triples, {what}, rank {rank}: E/A {ea:e}");
+        }
+    }
+}
+
 /// Partial fractions run before the recursions that read them (PR #32
 /// review): a planar pentagon (shifts in the (t, z) plane) is a relation
 /// subset whose pinch {1, 2, 3, 4} holds the Coulomb triple. Its moments read
@@ -1298,6 +1392,54 @@ fn dotted_threshold_bubbles_take_their_closed_form() {
             assert_eq!(status, LaneStatus::Success, "powers {powers:?}, {what}");
             let ea = relative_difference(&values, &reference);
             assert!(ea <= 1e-13, "powers {powers:?}, {what}: E/A {ea:e} against quad IREGI");
+        }
+    }
+}
+
+/// Dotted threshold bubbles of unequal masses, p^2 = (m_a + m_b)^2 (the
+/// heavy-quark pairs of two bound states of unequal constituents, such as a
+/// B_c pair): Delta = M^2 (x - m_b / M)^2, finite in dimensional
+/// regularization, with a ln(m_a / m_b) term at total power three (main
+/// refuses them: their Cayley matrix is singular). The bubble with raised
+/// powers and a triangle containing it with each line doubled, with the
+/// heavier and with the lighter line first, against original IREGI's quad
+/// scalars with powers (benchmarks/onia/make_unequal_threshold_fixture.py):
+/// binary64 directly and through the facade, and 256 bits.
+#[test]
+fn dotted_unequal_threshold_bubbles_take_their_closed_form() {
+    let fixture: Value = serde_json::from_str(include_str!("fixtures/onia-unequal-threshold-bubbles.json")).unwrap();
+    let mu = fixture["mu"].as_f64().unwrap();
+    for config in fixture["configs"].as_array().unwrap() {
+        let shifts: Vec<[f64; 4]> = config["shifts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|q| std::array::from_fn(|a| q[a].as_f64().unwrap()))
+            .collect();
+        let masses: Vec<f64> =
+            config["masses_squared"].as_array().unwrap().iter().map(|m| m.as_f64().unwrap()).collect();
+        for case in config["cases"].as_array().unwrap() {
+            let powers: Vec<u16> =
+                case["powers"].as_array().unwrap().iter().map(|p| p.as_u64().unwrap() as u16).collect();
+            let n = powers.len();
+            let reference: Vec<Complex<f64>> = case["reference"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|z| Complex::new(z[0].as_str().unwrap().parse().unwrap(), z[1].as_str().unwrap().parse().unwrap()))
+                .collect();
+            let mut settings = ReductionSettings::new(n, 0);
+            settings.powers = powers.clone();
+            let lane = coulomb_lane(&shifts[..n], &masses[..n], mu);
+            for (what, (status, values)) in [
+                ("direct", direct_lanes_with(settings.clone(), &lane)),
+                ("facade", facade_lane(settings.clone(), &lane)),
+                ("256 bits", direct256(settings.clone(), &lane)),
+            ] {
+                assert_eq!(status, LaneStatus::Success, "masses {masses:?}, powers {powers:?}, {what}");
+                let ea = relative_difference(&values, &reference);
+                assert!(ea <= 1e-13, "masses {masses:?}, powers {powers:?}, {what}: E/A {ea:e} against quad IREGI");
+            }
         }
     }
 }
