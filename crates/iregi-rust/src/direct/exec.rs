@@ -68,6 +68,83 @@ const ROUNDING_MARGIN_BITS: i64 = 3;
 /// facade's default request (2^-34). MPFR workspaces keep their threshold
 /// alone (the precision tiers' own limits keep 40 bits).
 const TRIANGLE_KEPT_BITS: i64 = 34;
+/// Bits of binary64's 53 a PV subset keeps against heavy lines and small
+/// invariants (huashengshao/TIRust#101): whatever the stability threshold,
+/// the Gram gate also refuses a subset whose heavy-line estimate
+/// ([`heavy_estimate`]) exceeds `2^(53 - HEAVY_KEPT_BITS)`, so that `2^-53`
+/// times the estimate stays at about MadGraph's request (`2^-34`, 5.8e-11).
+///
+/// The estimate's allowances and bubble weight are empirical. The scan pins
+/// the bubble floor only to the gap between two of its mass clusters
+/// (`A^power` from `2^22.5` to `2^25.3`); `2^23` is that gap's conservative
+/// edge, which the bubble-only error at the floor supports (see
+/// [`heavy_estimate`]). They were calibrated on 20,000 random boxes with light lines beside heavy ones
+/// (MadLoop convention, MadGraph's embedder options, ranks 1 to 3, against
+/// the direct engine at 1024 bits on the same binary64 inputs): at gate None
+/// binary64 serves 58,880 of their lanes, 3,444 of them beyond 1e-10 (1,505
+/// beyond 1e-8); at gate 1e-10, 57,648 and 2,627 (946). Good lanes refused /
+/// bad lanes caught / bad lanes left (beyond 1e-8) / good rank-3 lanes
+/// refused at `s` from 1e4, every box at `A^(power + 1/2)`:
+///
+/// | triangle, bubbles from `A^power =`, kept bits | gate None | gate 1e-10 |
+/// |---|---|---|
+/// | `A^(power + 1)`, `2^21`, 34 | 1,147 / 2,371 / 1,073 (151) / 487 | 1,081 / 1,819 / 808 (62) / 431 |
+/// | `A^(power + 1)`, `2^23`, 36 | 1,068 / 2,382 / 1,062 (121) / 221 | 1,000 / 1,803 / 824 (46) / 169 |
+/// | `A^(power + 3/2)`, `2^23`, 34 (this one) | 1,044 / 2,438 / 1,006 (112) / 244 | 967 / 1,848 / 779 (42) / 190 |
+///
+/// The engine's refusals agree lane for lane with a simulation from its own
+/// gate quantities. Of 2,340 simulated variants (triangle `A^(power + e)`
+/// with `e` from 0 to 2 and box from 0 to 1 in halves, 30 to 41 kept bits,
+/// bubbles from `2^17` to `2^29`) none matches this one on good lanes
+/// refused, bad lanes left and those beyond 1e-8 and beats it on one, at
+/// either gate. Held out: on each half of the boxes (split by index parity)
+/// this one beats the first row on all three counts at both gates, and no
+/// variant beats it so on the even half at either gate or on the odd half
+/// at gate None. The second row refuses 23 fewer good rank-3 lanes at `s`
+/// from 1e4, but 24 more good lanes in all and leaves 56 more bad lanes (9
+/// more beyond 1e-8) at gate None. The lanes this one leaves beyond 1e-10
+/// at gate None are Gram systems the threshold admits
+/// (huashengshao/TIRust#65; 618, 88 beyond 1e-8), binary64 masters off by
+/// more than 1e-12 (145, 22), masters within 1e-12 whose rounding the heavy
+/// lines amplify below the floor (225, 2) and 18 others. A lane that
+/// double-double masters fix is classed by its masters: 136 of the 225 and
+/// 17 of the 145 also meet the Gram criterion. An eight-point lane
+/// of masses 1 to 5 against unit shifts (rank 8, `tests/direct_engine.rs`)
+/// keeps its binary64 value: its largest estimates are `2^15.9` (a box) and
+/// `2^15.0` (a triangle). MPFR workspaces keep their threshold alone, and so
+/// do the expansions' auxiliary executors.
+const HEAVY_KEPT_BITS: i64 = 34;
+/// Bits of double-double's 106 a PV subset keeps against the same estimate
+/// (the same allowances and bubble weight, in units of `2^-106`): `2^82`.
+/// MadGraph's embedder admits a lane to the double-double tier where the
+/// binary64 pass reported an estimate of at least `2^-80` (headroom 26), and
+/// a binary64 pass that refuses a subset on this estimate reports its
+/// inverse where that is smaller than the Gram gate's. The double-double
+/// pass computes the same estimate of that subset, at most `2^80`, so its
+/// floor (two bits beyond, for the estimate's own rounding) never refuses
+/// that subset; any floor of at least `2^80` would keep this. It can still
+/// refuse a subset the binary64 pass did not reach, since that pass stops at
+/// the first subset it refuses: on the scan (see [`HEAVY_KEPT_BITS`]), 19 of
+/// the lanes MadGraph's embedder sends to the tiers (16 of them within 1e-10
+/// at double-double without this floor, the three it catches 6.2e-9 to
+/// 7.7e-7 off); 5 more reach a double-double pass that refuses on its Gram
+/// threshold (at gate None they went straight to 256 bits before, the
+/// binary64 pass now stopping at a pinched subset; at gate 1e-10 lane 3942
+/// already reached that refusal). A lane whose binary64 pass reports an
+/// inverse heavy-line estimate below `2^-80` skips double-double: 3 on the
+/// scan (1778, 1923, 19128 at rank 3), one of them (1778, `2^81.0`) within
+/// this floor's two-bit margin, which double-double would have served
+/// (9.1e-15 off). The floor admits double-double reduction losses up to about
+/// `2^-24`: lane 4290 at rank 3 is 1.4e-10 off at double-double with
+/// accurate double-double masters. Lane 2656 at rank 2 is 1.3e-7 off there,
+/// its double-double box master only binary64-accurate
+/// (huashengshao/TIRust#104). On the scan's 59,987 double-double lanes at
+/// ranks 1 to 3 (threshold `2^-80`) this floor refuses 21, 18 of them within
+/// 1e-10 without it.
+const HEAVY_DOUBLE_DOUBLE_KEPT_BITS: i64 = 24;
+/// Divisor of a bubble's heavy-line estimate ([`heavy_estimate`]): binary64
+/// refuses a bubble from `A^power = 2^23` on, double-double from `2^86`.
+const HEAVY_BUBBLE_WEIGHT: usize = 16;
 
 /// Stage timings of the most recent profiled call.
 #[derive(Clone, Copy, Debug, Default)]
@@ -206,6 +283,10 @@ pub(crate) struct DirectExecutor<T: NativeFloat> {
     dd_masters: Option<Arc<SubsetStore>>,
     /// The current lane's geometry found such a box or triangle.
     estimate_tripped: bool,
+    /// Whether the current geometry refused its lane on the heavy-line floor
+    /// alone (huashengshao/TIRust#101): the Gram gate, the triangle floor and
+    /// the relations passed.
+    heavy_refused: bool,
     gram_top_active: bool,
     /// mu^2 of the current lane (keys of shared sub-integrals).
     lane_mu2: Option<C<T>>,
@@ -336,6 +417,9 @@ pub(crate) struct DirectExecutor<T: NativeFloat> {
     /// subset by an affine relation (a constant identity or a partial
     /// fraction of linearly dependent propagators).
     lane_relation: Vec<bool>,
+    /// Per lane of the most recent call: refused on the heavy-line floor
+    /// alone (`heavy_refused`).
+    lane_heavy: Vec<bool>,
     /// `8 * 2^-precision`: a squared distance below this multiple of its
     /// sum of squared components is zero within its own rounding.
     rounding: T,
@@ -343,6 +427,11 @@ pub(crate) struct DirectExecutor<T: NativeFloat> {
     /// estimate of a triangle's Gram system alone the Gram gate accepts;
     /// `None` for MPFR.
     triangle_floor: Option<T>,
+    /// Binary64 and double-double: `2^-(53 - HEAVY_KEPT_BITS)` or
+    /// `2^-(106 - HEAVY_DOUBLE_DOUBLE_KEPT_BITS)`, the inverse of the largest
+    /// heavy-line estimate of a PV subset the Gram gate accepts; `None` for
+    /// MPFR.
+    heavy_floor: Option<T>,
     /// Gate estimates of the subsets the current relation variant evaluates,
     /// for [`Self::amplified_estimates`] (huashengshao/TIRust#75), and
     /// whether the variant has relations to record them for.
@@ -378,6 +467,7 @@ pub(crate) struct CallRecord {
     gram: Vec<bool>,
     estimate: Vec<bool>,
     relation: Vec<bool>,
+    heavy: Vec<bool>,
     profile: DirectProfile,
     master_rows: usize,
 }
@@ -486,6 +576,7 @@ where
             lane_mu2: None,
             shared: None,
             estimate_tripped: false,
+            heavy_refused: false,
             gram_top_active: false,
             values: vec![lzero(&zero); plan.value_count],
             geometry: vec![zero.clone(); plan.geometry_count.max(1)],
@@ -498,6 +589,10 @@ where
             input_rounding: tolerance_at(&prototype, prototype.get_precision(), ROUNDING_MARGIN_BITS),
             triangle_floor: T::FIXED_BITS
                 .map(|_| tolerance_at(&prototype, prototype.get_precision(), TRIANGLE_KEPT_BITS)),
+            heavy_floor: T::FIXED_BITS.map(|_| {
+                let kept = if prototype.get_precision() > 53 { HEAVY_DOUBLE_DOUBLE_KEPT_BITS } else { HEAVY_KEPT_BITS };
+                tolerance_at(&prototype, prototype.get_precision(), kept)
+            }),
             relation_estimates: Vec::new(),
             track_relation_estimates: false,
             ibp_bits: ibp_field_bits(plan.settings.propagators),
@@ -585,6 +680,7 @@ where
             lane_gram: Vec::new(),
             lane_estimate: Vec::new(),
             lane_relation: Vec::new(),
+            lane_heavy: Vec::new(),
             rounding: {
                 let half = prototype.one() / &prototype.from_usize(2);
                 (0..prototype.get_precision()).fold(prototype.from_usize(8), |acc, _| acc * &half)
@@ -678,6 +774,7 @@ where
             gram: std::mem::take(&mut self.lane_gram),
             estimate: std::mem::take(&mut self.lane_estimate),
             relation: std::mem::take(&mut self.lane_relation),
+            heavy: std::mem::take(&mut self.lane_heavy),
             profile: self.profile,
             master_rows: self.master_rows,
         }
@@ -690,6 +787,7 @@ where
         self.lane_gram = first.gram;
         self.lane_estimate = first.estimate;
         self.lane_relation = first.relation;
+        self.lane_heavy = first.heavy;
         self.master_rows += first.master_rows;
         let (a, b) = (&mut self.profile, first.profile);
         a.geometry += b.geometry;
@@ -734,6 +832,10 @@ where
 
     pub(crate) fn last_relation_lanes(&self) -> &[bool] {
         &self.lane_relation
+    }
+
+    pub(crate) fn last_heavy_lanes(&self) -> &[bool] {
+        &self.lane_heavy
     }
 
     fn timer(&self) -> Option<Instant> {
@@ -2268,6 +2370,7 @@ where
         self.gram_external.clear();
         self.gram_top_active = false;
         self.estimate_tripped = false;
+        self.heavy_refused = false;
         let n = plan.settings.propagators;
         let threshold = self.stability_threshold.clone();
         self.relation_estimates.clear();
@@ -2461,8 +2564,15 @@ where
                         }
                         // Kinematic scale of the recursion: Gram, f and m0^2.
                         let mut scale = cnorm2(&self.masses[origin]).sqrt();
+                        // The largest |f_i|, for the heavy-line estimate
+                        // (binary64 and double-double only).
+                        let track_heavy = self.heavy_floor.is_some();
+                        let mut heavy = self.prototype.zero();
                         for i in 0..size {
                             let value = cnorm2(&self.geometry[geometry.f as usize + i]).sqrt();
+                            if track_heavy && value > heavy {
+                                heavy = value.clone();
+                            }
                             if value > scale {
                                 scale = value;
                             }
@@ -2573,29 +2683,69 @@ where
                             short = self.triangle_floor.as_ref().is_some_and(|floor| own < *floor);
                             own_estimate = Some(own);
                         }
-                        if estimate < threshold || short {
-                            if gram && (2..=3).contains(&size) && !self.relation_points(members) {
+                        // Heavy lines against small invariants: the
+                        // heavy-line estimate where it costs more than the
+                        // fixed-precision floor allows. Not in the
+                        // expansions' auxiliary executors, whose extra ranks
+                        // enter only suppressed terms (their caller decides,
+                        // as for their threshold). `(amplification,
+                        // 1 / estimate)` of a subset the floor refuses; a NaN
+                        // estimate (an overflow) refuses.
+                        let heavy_refusal = match &self.heavy_floor {
+                            Some(floor) if heavy > gram_scale.clone() + &gram_scale && self.gram_top.is_none() => {
+                                let amplification = heavy_amplification(&self.rhs[..size * size], size, &heavy, &gram_scale);
+                                let amplified = heavy_estimate(&amplification, size, power);
+                                (!(amplified.clone() * floor <= self.prototype.one()))
+                                    .then(|| (amplification, self.prototype.one() / &amplified))
+                            }
+                            _ => None,
+                        };
+                        let gram_or_floor = estimate < threshold || short;
+                        if gram_or_floor || heavy_refusal.is_some() {
+                            // The estimate reported for the lane (it picks
+                            // the first precision tier): the Gram gate's, or
+                            // the inverse heavy-line estimate where that is
+                            // smaller. A tier admits a lane whose estimate
+                            // reaches its limit; double-double's heavy-line
+                            // floor lies beyond MadGraph's double-double
+                            // limit, so a double-double pass never refuses
+                            // this subset on its heavy-line estimate (it can
+                            // refuse a subset this pass did not reach, or on
+                            // its Gram threshold).
+                            let reported = match &heavy_refusal {
+                                Some((_, inverse)) if *inverse < estimate => inverse.to_f64(),
+                                _ => estimate.to_f64(),
+                            };
+                            // Refused on the heavy-line floor alone: the Gram
+                            // system is of ordinary size, which the small-Gram
+                            // expansions do not target (their auxiliary
+                            // executors keep no floor). With partial rescue (the
+                            // default facade) a pinched triangle or box is
+                            // computed in double-double below; otherwise the
+                            // lane is Unstable (it goes to the precision tiers,
+                            // or is refused), but for points affinely dependent
+                            // to the inputs' rounding, which are Singular as
+                            // before.
+                            if gram && gram_or_floor && (2..=3).contains(&size) && !self.relation_points(members) {
                                 // Small-Gram expansion (box or triangle), injected in the lane loop
                                 // (with the a priori choice too: its retry covers refused lanes).
                                 // Points of an affine relation are refused
                                 // below, as without the expansion: the lane
                                 // loop takes the relation, or refuses the lane
                                 // (`relation_points`).
-                                let estimate = estimate.to_f64();
                                 self.failed_condition =
-                                    Some(self.failed_condition.map_or(estimate, |f: f64| f.min(estimate)));
+                                    Some(self.failed_condition.map_or(reported, |f: f64| f.min(reported)));
                                 self.gram_external.push(subset_id);
                                 continue;
                             }
                             if partial && (2..=3).contains(&size) && Some(subset.mask) != top_mask {
                                 // Computed in double-double and injected.
-                                let estimate = estimate.to_f64();
                                 self.failed_condition =
-                                    Some(self.failed_condition.map_or(estimate, |f: f64| f.min(estimate)));
+                                    Some(self.failed_condition.map_or(reported, |f: f64| f.min(reported)));
                                 self.external.push(subset_id);
                                 continue;
                             }
-                            self.failed_condition = Some(estimate.to_f64());
+                            self.failed_condition = Some(reported);
                             // The estimate that failed and what it failed against
                             // (the threshold, the fixed-precision floor or both).
                             let mut reason = if estimate < threshold {
@@ -2605,6 +2755,11 @@ where
                             };
                             if let (true, Some(own), Some(floor)) = (short, &own_estimate, &self.triangle_floor) {
                                 reason += &format!("; Gram system {own:e} below the fixed-precision floor {floor:e}");
+                            }
+                            if let (Some((amplification, inverse)), Some(floor)) = (&heavy_refusal, &self.heavy_floor) {
+                                reason += &format!(
+                                    "; heavy lines against small invariants: amplification {amplification:e} per rank, estimate {inverse:e} below the fixed-precision floor {floor:e}"
+                                );
                             }
                             let message = format!(
                                 "ill-conditioned Gram matrix for {members:?}: {reason} (conditioning {condition:e} at rank {power})"
@@ -2619,11 +2774,14 @@ where
                             // it only to its square root, which would also take
                             // points 1e-13 off a line (huashengshao/TIRust#73)
                             // as dependent (huashengshao/TIRust#74).
-                            if !gram_refuses && !self.points_affinely_dependent(members, &self.input_rounding) {
-                                // Refused by the triangle estimate or its floor
-                                // alone, where the Gram gate passes: the PV
-                                // recursion loses its accuracy, but the
-                                // propagators are not dependent. Such a lane
+                            // A bubble, refused here only by the heavy-line
+                            // floor, has no relation to take: Unstable.
+                            if !gram_refuses && (size < 2 || !self.points_affinely_dependent(members, &self.input_rounding)) {
+                                // Refused by the triangle estimate, its floor or
+                                // the heavy-line floor alone, where the Gram
+                                // gate passes: the PV recursion loses its
+                                // accuracy, but the propagators are not
+                                // dependent. Such a lane
                                 // must not reach the relation variants: their
                                 // rank test (2^-40 at every
                                 // precision) takes shifts that coincide to about
@@ -2633,6 +2791,7 @@ where
                                 // lane O(1) off as a success
                                 // (huashengshao/TIRust#68). Unstable sends it
                                 // to a higher precision instead.
+                                self.heavy_refused = !gram_or_floor;
                                 return Err(GeometryFailure::Unstable(message));
                             }
                             return Err(GeometryFailure::Singular(subset.mask, message));
@@ -6364,6 +6523,8 @@ where
         self.lane_estimate.resize(batch.rows, false);
         self.lane_relation.clear();
         self.lane_relation.resize(batch.rows, false);
+        self.lane_heavy.clear();
+        self.lane_heavy.resize(batch.rows, false);
         for row in 0..batch.rows {
             let lane_values = values.len();
             values.resize(lane_values + basis_len * 4, self.zero.clone());
@@ -6436,6 +6597,7 @@ where
                         self.select_variant()?;
                     }
                     Err(GeometryFailure::Unstable(error)) => {
+                        self.lane_heavy[row] = self.heavy_refused;
                         failure = Some(error);
                         break plan;
                     }
@@ -6920,6 +7082,83 @@ fn triangle_estimates<T: NativeFloat>(quality: &SolveQuality<T>, scale: &T, gram
     let estimate = (geometric * &lost).pow(power) * &once;
     let own = (root * &lost).pow(power) * &once;
     (estimate, own)
+}
+
+/// Per-rank amplification of a PV step by heavy lines against small
+/// invariants (huashengshao/TIRust#101): `(h - 2 g) ||Z^-1||_inf`, with `h`
+/// the largest `|f_i| = |s_0i - m_i^2 + m_0^2|`, `g` the largest Gram entry
+/// `|Z_ij|` (`h > 2 g`), and `inverse` the solved `size x size` system
+/// `Z^-1`, row-major.
+///
+/// Each step solves `Z x = R` with `R` of the masses' size `h` (the `f_i`
+/// times the coefficients below, and the pinched subsets' coefficients),
+/// while the result stays of the size of those coefficients: it cancels,
+/// and rounding is amplified by about `h ||Z^-1||`. The Gram gate holds
+/// `min(H, |det Z|^(1/n) / scale)` (`H` the Hadamard ratio) to the
+/// threshold: the smaller factor, where the loss is about their product
+/// `(h / g) kappa(Z)`. Binary64 boxes with `s` of a few GeV^2 against
+/// `m_t^2` were served 0.97 off at rank 3, about `1e4` per rank, every
+/// master and both Gram determinants ordinary. [`heavy_estimate`] adds the
+/// masters' allowance and the bubbles' weight.
+///
+/// Only the part of `h` beyond twice the Gram entries counts: where the
+/// masses are at most a few times the invariants, the Gram gate's own
+/// estimate stands, unchanged. An eight-point lane of masses 1 to 5 against
+/// unit shifts keeps its binary64 value (its rank-5 box, `h = 4.5 g`, would
+/// cost 28 bits with `h - g`); on the calibration scan `h - g` refused 59
+/// more good lanes for 24 more bad ones caught. A heavy origin alone
+/// (`m_0^2`, with the `f_i` of the invariants' size: equal heavy masses)
+/// does not count either: on those boxes it changes nothing, and the
+/// suites' lanes with it (closed heavy-quark loops of two onia, near-forward
+/// g g > H H top boxes, a unit-mass triangle with small invariants, 1.4e-10
+/// off at rank 3 where `m_0^2 ||Z^-1||` is 1e3) keep their measured accuracy
+/// without it.
+fn heavy_amplification<T: NativeFloat>(inverse: &[C<T>], size: usize, heavy: &T, gram_scale: &T) -> T {
+    let mut norm = heavy.zero();
+    for row in inverse.chunks(size) {
+        let mut sum = heavy.zero();
+        for value in row {
+            sum += &cnorm2(value).sqrt();
+        }
+        if sum > norm {
+            norm = sum;
+        }
+    }
+    (heavy.clone() - gram_scale - gram_scale) * &norm
+}
+
+/// The heavy-line estimate of a PV subset of `size` momenta at coefficient
+/// rank `power` (huashengshao/TIRust#101), from its per-rank amplification
+/// `A` ([`heavy_amplification`]): `A^power` times an allowance for the
+/// masters' accuracy, which the floor holds to `2^(p - kept)`. The
+/// allowances and the bubble weight are empirical (see [`HEAVY_KEPT_BITS`]
+/// for their calibration and held-out check).
+///
+/// - Triangle: `A^(power + 3/2)`; box (and larger): `A^(power + 1/2)`. The
+///   subset's own binary64 master loses accuracy with the same kinematics:
+///   on the calibration scan the C0 and D0 of subsets with `A` from `2^10`
+///   to `2^16` were 10^3.1 to 10^5.4 units of `2^-53` off at the 90th
+///   percentile (medians within a few units), and that error goes through
+///   the same `A^power`: without an allowance the rank-1 boxes at `s` below
+///   1e2 were served up to 4.1e-6 off (lane 6620: `A = 2^16`, box master
+///   7.5e-11 off, 9.0e-7). At the same floor the triangle's `A^(3/2)`
+///   catches 186 more bad lanes than `A` (40 more beyond 1e-8) for 214 more
+///   good lanes refused, and the box's `A^(1/2)` refuses 262 fewer good
+///   lanes than `A` for 30 fewer bad lanes caught.
+/// - Bubble: `A^power / HEAVY_BUBBLE_WEIGHT` (16). Its masters (A0, B0) stay
+///   within a few units of `2^-53`, and its coefficients reach the lane only
+///   through the larger subsets' pinches: a lane refused on a bubble alone
+///   (488 on the calibration scan) was `10^-1.89` (median) to `10^-0.51`
+///   (90th percentile) of `2^-53 A^power` off, 2.9e-10 at the 90th
+///   percentile at `2^23`. Binary64 refuses bubbles from `A^power = 2^23`
+///   on.
+fn heavy_estimate<T: NativeFloat>(amplification: &T, size: usize, power: u64) -> T {
+    let estimate = amplification.clone().pow(power);
+    match size {
+        1 => estimate / &amplification.from_usize(HEAVY_BUBBLE_WEIGHT),
+        2 => estimate * amplification * &amplification.clone().sqrt(),
+        _ => estimate * &amplification.clone().sqrt(),
+    }
 }
 
 /// `2^-(bits - margin)` in the domain of `prototype`.

@@ -538,6 +538,13 @@ where
     pub(crate) fn last_relation_lanes(&self) -> &[bool] {
         self.executor.last_relation_lanes()
     }
+
+    /// Per lane of the most recent call: refused on the heavy-line floor
+    /// alone (heavy lines against small invariants, huashengshao/TIRust#101),
+    /// a Gram system of ordinary size.
+    pub(crate) fn last_heavy_lanes(&self) -> &[bool] {
+        self.executor.last_heavy_lanes()
+    }
 }
 
 #[cfg(test)]
