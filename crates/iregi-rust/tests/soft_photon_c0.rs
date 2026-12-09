@@ -16,22 +16,27 @@
 //! is small against the squared masses (at most one massless propagator,
 //! real invariants). `DirectMasters::Native`, the direct engine's default,
 //! reaches that series, and C0 now keeps binary64 accuracy (within 2e-16
-//! here). The rank-1 lanes keep what PV's own rounding
-//! through the Gram determinant, of order (t mW^2)^2, leaves: 0.6 to 2.3
-//! times 2^-53 / t.
+//! here). The rank-1 lanes kept what PV's own rounding through the Gram
+//! system leaves: 0.6 to 2.3 times 2^-53 / t (up to 1e-5 at t = 2.5e-11),
+//! the f terms (about mW^2) against Gram entries of order t mW^2.
 //!
 //! The reference is the direct engine at 256 bits on the same inputs
 //! (512 bits gives the same binary64 values). Every scalar lane must be
-//! served within `C0_LIMIT`, and each rank-1 lane binary64 serves within
-//! `RANK_ONE_MARGIN * 2^-53 / t`, both relative to the lane's largest
-//! entry. At oneloop 07fc754 both fail by more than a factor of 1000.
-//! Since huashengshao/TIRust#62 the 1e-12 gate refuses the t = 3.1e-12
-//! rank-1 lane: its triangle estimate `(G D^(1/2) B) D^(1/2)` is 0.14 t
-//! (D = 1/4, B = 0.56), 4.4e-13, against the measure t it was served on.
+//! served within `C0_LIMIT`, relative to the lane's largest entry; at
+//! oneloop 07fc754 it failed by more than a factor of 1000. Since
+//! huashengshao/TIRust#62 the 1e-12 gate refused the t = 3.1e-12 rank-1
+//! lane: its triangle estimate `(G D^(1/2) B) D^(1/2)` is 0.14 t (D = 1/4,
+//! B = 0.56), 4.4e-13, against the measure t it was served on. Since
+//! huashengshao/TIRust#101 binary64 refuses every rank-1 lane on the
+//! heavy-line floor (the amplification is about 3 / t per rank, and the
+//! triangle's estimate with its masters' allowance, `(3 / t)^(5/2)`, is far
+//! beyond `2^19`), and MadGraph's embedder serves them from its precision
+//! tiers within `RANK_ONE_REQUEST`. The binary64 values served before were
+//! 0.6 to 2.3 times 2^-53 / t off, held to 100 times that.
 
 use iregi_rust::{
-    Convention, DirectReductionPlan, InvariantInput, KinematicsBatch, LaneStatus,
-    ReductionSettings, ScaleInput,
+    Convention, DirectReductionPlan, EmbedderOptions, InvariantInput, KinematicsBatch, LaneRoute, LaneStatus,
+    ReductionSettings, ScaleInput, TensorReductionPlan, TensorWorkspace,
 };
 use symbolica::domains::float::{Complex, Float, RealLike};
 
@@ -47,9 +52,10 @@ const PHOTON_EXPONENTS: [i32; 3] = [35, 32, 29];
 /// Largest accepted error of the binary64 scalar triangle (07fc754: 1.5e-7
 /// to 1.1e-5; cdbc912: within 2e-16).
 const C0_LIMIT: f64 = 1e-13;
-/// Largest accepted error of a binary64 rank-1 lane, in units of 2^-53 / t
-/// (07fc754: 1.2e5 to 8.2e5; cdbc912: 0.6 to 2.3).
-const RANK_ONE_MARGIN: f64 = 100.0;
+/// Largest accepted error of a rank-1 lane on MadGraph's embedder (binary64
+/// served them 0.6 to 2.3 times 2^-53 / t off and was held to 100 times that,
+/// up to 4.4e-4).
+const RANK_ONE_REQUEST: f64 = 1e-10;
 
 /// The MadLoop bridge's settings: supplied invariants and mu^2.
 fn settings(rank: u16) -> ReductionSettings {
@@ -162,19 +168,39 @@ fn soft_photon_scalar_triangle_keeps_binary64_accuracy() {
 
 #[test]
 fn soft_photon_rank_one_triangle_matches_256_bits() {
-    let mut served = 0;
+    let plan = TensorReductionPlan::new(settings(1)).unwrap();
+    let options = EmbedderOptions {
+        method_choice: false,
+        precision_tiers: true,
+        tier_margin_bits: 0,
+        double_double_headroom_bits: 26,
+        ..EmbedderOptions::default()
+    };
     for &exponent in &PHOTON_EXPONENTS {
         let (values, t) = row(exponent);
+        // Binary64 refuses the lane on the heavy-line floor
+        // (huashengshao/TIRust#101; the smallest t also on the gate's
+        // triangle estimate, huashengshao/TIRust#62).
         match binary64(1, &values) {
-            Ok(lane) => {
-                let (e, limit) = (error(&lane, &reference(1, &values)), RANK_ONE_MARGIN * 2f64.powi(-53) / t);
-                println!("rank 1, t = {t:.2e}: error {e:.2e}, limit {limit:.2e}");
-                assert!(e <= limit, "binary64 rank-1 lane at t = {t:.1e} beyond {RANK_ONE_MARGIN} * 2^-53 / t: {e:e}");
-                served += 1;
+            Ok(_) => panic!("t = {t:.1e}: binary64 served the rank-1 lane"),
+            Err(LaneStatus::Unstable(reason)) => {
+                assert!(reason.contains("heavy lines against small invariants"), "t = {t:.1e}: {reason}");
+                if t > 1e-11 {
+                    assert!(!reason.contains("below the threshold"), "t = {t:.1e}: {reason}");
+                }
             }
-            // The gate's refusal of the smallest t (huashengshao/TIRust#62).
-            Err(status) => assert!(t < 1e-11 && matches!(status, LaneStatus::Unstable(_)), "t = {t:.1e}: {status:?}"),
+            Err(status) => panic!("t = {t:.1e}: {status:?}"),
         }
+        // MadGraph's embedder serves it from its precision tiers.
+        let mut facade = TensorWorkspace::new_embedded(&plan, 0.0f64, options).unwrap();
+        let result = facade
+            .reduce_batch(&KinematicsBatch { rows: 1, components: 1, values: values.clone() })
+            .unwrap();
+        let route = facade.last_lane_routes().unwrap()[0];
+        assert_eq!(result.statuses[0], LaneStatus::Success, "t = {t:.1e}");
+        assert!(matches!(route, LaneRoute::Tier(_)), "t = {t:.1e}: {route:?}");
+        let e = error(result.lane(0).unwrap(), &reference(1, &values));
+        println!("rank 1, t = {t:.2e}: {route:?}, error {e:.2e}");
+        assert!(e <= RANK_ONE_REQUEST, "t = {t:.1e}: {route:?} {e:e} off");
     }
-    assert_eq!(served, PHOTON_EXPONENTS.len() - 1);
 }

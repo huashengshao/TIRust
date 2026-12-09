@@ -126,6 +126,17 @@ pub struct EmbedderOptions {
     /// binary64 or double-double direct workspace at any stability
     /// threshold. The caller must handle that, for example by evaluating
     /// them at a higher precision.
+    ///
+    /// Whatever the threshold, they also refuse a PV subset whose heavy-line
+    /// estimate (heavy lines against small invariants, huashengshao/TIRust#101)
+    /// exceeds `2^19` (binary64) or `2^82` (double-double). Its Gram system
+    /// is of ordinary size, so the method choice's small-Gram expansions do
+    /// not take it: with [`Self::method_choice`] and without
+    /// [`Self::precision_tiers`] (the default options) such a lane comes back
+    /// [`LaneStatus::Unstable`] ([`LaneRoute::Refused`]); with the tiers it
+    /// is served from double-double up. With [`Self::partial_rescue`] a
+    /// refused pinched triangle or box is computed in double-double inside
+    /// the lane instead.
     pub gate: Option<f64>,
     /// Gate of the method-choice pass; `None`: 1e-15, the gate the binary64
     /// facade's choice runs with (its rows are checked by the host).
@@ -441,7 +452,22 @@ where
         let extended = std::mem::take(&mut self.extended_lanes);
         let low_inputs = |lane: usize| extended.get(lane).copied().unwrap_or(false);
         if self.options.method_choice && !refused.is_empty() {
-            let choice: Vec<usize> = refused.iter().copied().filter(|&lane| !low_inputs(lane)).collect();
+            // Lanes refused on the heavy-line floor alone have Gram systems
+            // of ordinary size, which the method choice's small-Gram
+            // expansions do not target (their auxiliary executors keep no
+            // floor): the tiers serve them, or they stay refused
+            // (huashengshao/TIRust#101).
+            let heavy = self.direct.last_heavy_lanes();
+            for &lane in &refused {
+                if heavy.get(lane).copied().unwrap_or(false) {
+                    self.diagnostics[lane].push("a priori method choice: not taken (heavy-line floor)".into());
+                }
+            }
+            let choice: Vec<usize> = refused
+                .iter()
+                .copied()
+                .filter(|&lane| !low_inputs(lane) && !heavy.get(lane).copied().unwrap_or(false))
+                .collect();
             if !choice.is_empty() {
                 self.method_choice(batch, &choice, &mut result, &mut conditions, &mut profile)?;
             }
